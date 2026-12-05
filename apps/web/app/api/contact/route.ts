@@ -1,8 +1,10 @@
 import { createHash } from 'crypto'
-import { NextRequest, NextResponse } from 'next/server'
+import { after, NextRequest, NextResponse } from 'next/server'
 import { contactMessages } from '@/lib/contacts'
+import { notifyContact } from '@/lib/contact-mail'
 
-// Public endpoint for the website contact form. Saves to MongoDB; admins read it at /admin/contacts.
+// Public endpoint for the website contact form. Saves to MongoDB (admins read it at /admin/contacts),
+// then emails the team and the visitor in the background (lib/contact-mail.ts).
 
 const LIMITS = { name: 100, email: 120, phone: 40, company: 120, service: 120, message: 5000 } as const
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -42,7 +44,9 @@ export async function POST(req: NextRequest) {
     if (recent >= RATE_MAX) return bad('Too many messages. Please try again in a few minutes.', 429)
 
     const now = new Date()
-    await messages.insertOne({ ...fields, status: 'new', created_at: now, updated_at: now, ip_hash })
+    const { insertedId } = await messages.insertOne({ ...fields, status: 'new', created_at: now, updated_at: now, ip_hash })
+    // Runs after the response is sent; the enquiry is already saved, so email trouble never loses it.
+    after(() => notifyContact(insertedId, fields))
     return NextResponse.json({ success: true }, { status: 201 })
   } catch (error) {
     console.error('POST /api/contact failed:', error instanceof Error ? error.name : error)

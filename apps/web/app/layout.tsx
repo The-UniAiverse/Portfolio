@@ -17,8 +17,8 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: 'uniAiverse - AI Consulting & Development Services',
-  description: 'Expert AI consulting, solution design, development, and long-term support. From Generative AI and NLP to MLOps, Data Science, and Computer Vision.',
-  keywords: 'AI consulting, Machine Learning, Generative AI, NLP, MLOps, Data Science, Computer Vision',
+  description: 'uniAiverse builds AI products and full-stack applications, advises on AI projects, and trains teams and individuals through courses and mentorship.',
+  keywords: 'AI engineering, AI product development, AI consultancy, Generative AI, Agentic AI, AI training, AI mentorship',
   icons: {
     icon: '/icon.svg',
     apple: '/apple-icon.png',
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 }
 
 import OrbiBot from '@/components/OrbiBot'
+import { THEME_SCRIPT } from '@/components/academy/theme'
 
 export default function RootLayout({
   children,
@@ -33,7 +34,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    // suppressHydrationWarning: the theme script below sets data-theme before React hydrates.
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Academy light/dark preference (components/academy/ThemeToggle.tsx), applied before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         {children}
         <OrbiBot />

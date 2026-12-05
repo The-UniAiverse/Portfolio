@@ -66,10 +66,10 @@
 | `About.tsx` | `about.data.ts` | Company info, principles, achievements |
 | `Testimonials.tsx` | `testimonials.data.ts` | Client testimonials and stats |
 | `TechStack.tsx` | `techstack.data.ts` | Technology categories and filters |
-| `AIJourney.tsx` | `aijourney.data.ts` | AI journey phases |
 | `Contact.tsx` | `contact.data.ts` | Contact information and form options |
 | `Header.tsx` | `navigation.data.ts` | Navigation links and menu |
 | `Footer.tsx` | `footer.data.ts` | Footer links and company info |
+| `app/academy/*`, `components/academy/*` | `training.data.ts`, `academy.data.ts`, `placements.data.ts` | Academy pages: courses (brochure), page copy and FAQ, placed learners (samples hidden in production) |
 
 ## Data File Contents
 
@@ -141,20 +141,6 @@
 }
 ```
 
-### 📄 aijourney.data.ts
-```typescript
-{
-  aiJourneyPhases: [
-    { phase, title, description, icon, color }
-  ],
-  aiJourneyPageData: {
-    heading: { prefix, highlight },
-    subheading,
-    cta: { text, buttonText, buttonHref }
-  }
-}
-```
-
 ### 📄 contact.data.ts
 ```typescript
 {
@@ -175,7 +161,7 @@
 ```typescript
 {
   navLinks: [{ href, label }],
-  serviceLinks: [{ icon, title, href }]
+  (Services menu: built from data/offerings.data.ts, minus Mentorship, which is the Academy link)
 }
 ```
 

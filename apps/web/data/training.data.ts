@@ -273,50 +273,31 @@ export const workshop: { title: string; totalSlides: number; more: string; slide
   ],
 }
 
-// ── Course finder ──────────────────────────────────────────────────────────
+// ── Academy helpers ────────────────────────────────────────────────────────
 
-export interface FinderOption {
-  id: string
-  label: string
-  icon: string
+/** What each level means for the learner, one line per brochure level. */
+export const levelPromise: Record<Level, string> = {
+  1: 'Understand what AI can and cannot do, and use it safely in everyday work.',
+  2: 'Apply AI to the work you already do, in labs built on your own material.',
+  3: 'Build AI systems hands-on, from the first prototype to something you can ship.',
+  4: 'Go deep on agents and production reliability: tools, memory, evals and guardrails.',
 }
 
-export const finderQuestions: { id: 'track' | 'level'; question: string; options: FinderOption[] }[] = [
-  {
-    id: 'track',
-    question: 'Who is the training for?',
-    options: tracks.map((t) => ({ id: t.id, label: t.individual ? 'Myself: I want a career in AI engineering' : t.audience, icon: t.icon })),
-  },
-  {
-    id: 'level',
-    question: 'How deep should it go?',
-    options: [
-      { id: '1', icon: '💡', label: 'Awareness: understand AI and use it safely' },
-      { id: '2', icon: '🛠️', label: 'Practitioner: apply AI in day-to-day work' },
-      { id: '3', icon: '🏗️', label: 'Builder: build AI systems hands-on' },
-      { id: '4', icon: '🚀', label: 'Advanced: agents and production reliability' },
-    ],
-  },
-]
+export const courseHref = (id: string) => `/academy/${id}`
 
-export interface FinderResult {
-  best: CourseWithTrack
-  reason: string
-  alternatives: CourseWithTrack[]
+export const findCourse = (id: string) => allCourses.find((c) => c.id === id)
+
+/** The cohort for individuals (the career track). */
+export const cohortCourse = allCourses.find((c) => c.track.individual)!
+
+/** Audience of a track as a list, e.g. "CXOs · board · founders" → ["CXOs", "board", "founders"]. */
+export const audienceList = (t: Track) => t.audience.split(' · ').map((a) => a.charAt(0).toUpperCase() + a.slice(1))
+
+/** Courses to suggest after this one: the rest of its track, then same or next level elsewhere. */
+export function nextCourses(id: string, count = 3): CourseWithTrack[] {
+  const c = findCourse(id)
+  if (!c) return []
+  const sameTrack = allCourses.filter((o) => o.track.id === c.track.id && o.id !== id)
+  const up = allCourses.filter((o) => o.track.id !== c.track.id && !o.track.individual && (o.level === c.level + 1 || o.level === c.level))
+  return [...sameTrack, ...up].slice(0, count)
 }
-
-export function recommend(answers: Record<string, string>): FinderResult {
-  const track = tracks.find((t) => t.id === answers.track) ?? tracks[0]
-  const want = (Number(answers.level) || 1) as Level
-  const distance = (c: CourseWithTrack) => Math.abs(c.level - want)
-  const inTrack = allCourses.filter((c) => c.track.id === track.id).sort((a, b) => distance(a) - distance(b))
-  const best = inTrack[0]
-  const reason =
-    best.level === want
-      ? `it is the ${levels[want].label.toLowerCase()}-level course in the ${track.label} track, built for ${track.audience.toLowerCase()}`
-      : `the ${track.label} track has no ${levels[want].label.toLowerCase()}-level course, and this ${levels[best.level].short} course is the closest match`
-  const sameLevelElsewhere = allCourses.filter((c) => c.track.id !== track.id && c.level === want && !c.track.individual)
-  return { best, reason, alternatives: [...inTrack.slice(1), ...sameLevelElsewhere].slice(0, 2) }
-}
-
-export const courseHref = (id: string) => `/services/training#course-${id}`

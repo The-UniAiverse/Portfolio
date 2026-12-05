@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { heroData } from '@/data/hero.data'
 import NeuralField from '@/components/home/NeuralField'
-import PillarConsole from '@/components/home/PillarConsole'
+import ServiceConsole from '@/components/home/ServiceConsole'
 
 const Hero = () => {
   return (
@@ -75,16 +75,16 @@ const Hero = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8">
               {heroData.stats.map((stat, index) => (
-                <div key={index} className="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-secondary/20 hover:scale-105 transition-transform duration-300 hover:bg-white/20">
-                  <p className="text-3xl md:text-4xl font-bold text-primary-lighter">{stat.value}</p>
+                <div key={index} className="bg-white/10 backdrop-blur-sm px-3.5 py-4 rounded-xl border border-secondary/20 hover:scale-105 transition-transform duration-300 hover:bg-white/20">
+                  <p className="text-3xl md:text-[1.75rem] lg:text-2xl xl:text-[1.85rem] font-bold text-primary-lighter whitespace-nowrap tracking-tight">{stat.value}</p>
                   <p className="text-xs md:text-sm text-secondary/80">{stat.label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right Side - the four core pillars */}
-          <PillarConsole />
+          {/* Right Side - the three services */}
+          <ServiceConsole />
         </div>
       </div>
 

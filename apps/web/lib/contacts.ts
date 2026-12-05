@@ -17,6 +17,8 @@ export interface ContactMessage {
   created_at: Date
   updated_at: Date
   ip_hash: string // salted hash of the sender's IP, only for rate limiting
+  /** Outcome of the emails sent for this submission (lib/contact-mail.ts). */
+  notification?: { team: 'sent' | 'failed' | 'skipped'; confirmation: 'sent' | 'failed' | 'skipped'; error?: string; at: Date }
 }
 
 export const contactMessages = () => mongoDb().collection<ContactMessage>('contact_messages')

@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { serviceShowcase } from '@/data/services.data'
-import { pillars } from '@/data/pillars.data'
+import { offerings } from '@/data/offerings.data'
 
 const AUTOPLAY_MS = 4500
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /**
- * Homepage sneak peek of the services, grouped under the four core pillars: a snap-scrolling carousel
- * that auto-advances until the visitor takes over. The pillar bar follows the scroll and jumps to a pillar.
+ * Homepage sneak peek of what we do, grouped under the three services: a snap-scrolling carousel
+ * that auto-advances until the visitor takes over. The service bar follows the scroll and jumps to a service.
  */
 const Services = () => {
   const trackRef = useRef<HTMLDivElement>(null)
@@ -79,8 +79,8 @@ const Services = () => {
     return () => window.clearTimeout(id)
   }, [index, paused, visible, goTo, last])
 
-  const activePillar = serviceShowcase[index]?.pillar
-  const pillarOf = (id: string) => pillars.find((p) => p.id === id)!
+  const activeService = serviceShowcase[index]?.service
+  const offeringOf = (id: string) => offerings.find((o) => o.id === id)!
 
   return (
     <section id="services" className="py-24 bg-secondary-light overflow-hidden scroll-mt-20">
@@ -89,7 +89,7 @@ const Services = () => {
           <div className="max-w-2xl">
             <p className="kicker mb-3">What we do</p>
             <h2 className="text-4xl md:text-5xl font-bold text-primary-dark leading-tight">
-              Four pillars. <span className="text-primary">One AI partner.</span>
+              Three services. <span className="text-primary">One AI partner.</span>
             </h2>
             <p className="text-lg text-primary-dark/70 mt-4">From the first strategy session to production systems and trained teams: pick where you are, we take it from there.</p>
           </div>
@@ -105,15 +105,15 @@ const Services = () => {
         </div>
       </div>
 
-      {/* pillar bar */}
+      {/* service bar */}
       <div className="container mx-auto px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10" role="group" aria-label="Jump to a pillar">
-          {pillars.map((p) => {
-            const on = p.id === activePillar
-            const count = serviceShowcase.filter((s) => s.pillar === p.id).length
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10" role="group" aria-label="Jump to a service">
+          {offerings.map((p) => {
+            const on = p.id === activeService
+            const count = serviceShowcase.filter((s) => s.service === p.id).length
             return (
               <button key={p.id} type="button" aria-pressed={on}
-                onClick={() => goTo(serviceShowcase.findIndex((s) => s.pillar === p.id))}
+                onClick={() => goTo(serviceShowcase.findIndex((s) => s.service === p.id))}
                 className={`text-left rounded-2xl border px-5 py-4 transition-all duration-300 ${
                   on ? 'border-amber-300/60 bg-white/[0.06]' : 'border-white/10 hover:border-white/25 hover:bg-white/[0.03]'
                 }`}>
@@ -150,7 +150,7 @@ const Services = () => {
               <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-2xl transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
               <span className="relative text-6xl drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true">{s.icon}</span>
               <span className="relative font-mono text-secondary/70 text-xs text-right leading-relaxed">
-                Pillar {pillarOf(s.pillar).number}<br />{pad(i + 1)}
+                {offeringOf(s.service).title}<br />{pad(i + 1)}
               </span>
             </div>
             <div className="flex-1 flex flex-col p-7">

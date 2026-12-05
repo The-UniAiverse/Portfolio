@@ -9,7 +9,7 @@ export default function Spotlight() {
     <section className="py-24 bg-secondary-light">
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Link href="/services/training" className="group relative overflow-hidden rounded-3xl bg-deck p-8 md:p-12 text-secondary shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <Link href="/academy" className="group relative overflow-hidden rounded-3xl bg-deck p-8 md:p-12 text-secondary shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
             <div className="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-purple-400/30 blur-3xl transition-transform duration-500 group-hover:scale-125" aria-hidden="true" />
             <div className="relative">
               <p className="kicker mb-3">Corporate AI training</p>

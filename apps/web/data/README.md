@@ -7,7 +7,6 @@ This directory contains all static data used throughout the uniAiverse website. 
 ```
 data/
 ├── about.data.ts          # About page content (purpose, principles, achievements)
-├── aijourney.data.ts      # AI Journey phases and content
 ├── contact.data.ts        # Contact page information and services list
 ├── footer.data.ts         # Footer links, services, company info
 ├── hero.data.ts           # Hero section content, stats, and CTAs
@@ -70,12 +69,6 @@ Contains:
 - Tech categories array (8 categories with technologies)
 - Filter categories for the tech stack
 - Page heading, subheading, and CTA
-
-### `aijourney.data.ts`
-Contains:
-- Array of 4 phases (Strategy, Build, Deploy, Upskill)
-- Page heading and subheading
-- CTA text and button
 
 ### `contact.data.ts`
 Contains:

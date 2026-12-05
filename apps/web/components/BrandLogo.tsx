@@ -9,8 +9,8 @@ interface BrandLogoProps {
   textClassName?: string
   /** Orbit, glow and shimmer animations (always off for prefers-reduced-motion). */
   animated?: boolean
-  /** Background the logo sits on: wordmark letters are white on dark, navy on light. */
-  tone?: 'dark' | 'light'
+  /** Background the logo sits on: wordmark letters are white on dark, navy on light, or the parent's text colour. */
+  tone?: 'dark' | 'light' | 'inherit'
   className?: string
 }
 
@@ -30,6 +30,7 @@ export default function BrandLogo({
   const grad = `brand-grad-${id}`
   const ring = `brand-ring-${id}`
   const glow = `brand-glow-${id}`
+  const letters = { dark: 'text-white', light: 'text-primary-dark', inherit: '' }[tone]
   const orbit = 'M -2 32 a 34 13 0 1 0 68 0 a 34 13 0 1 0 -68 0'
 
   return (
@@ -78,9 +79,9 @@ export default function BrandLogo({
 
       {wordmark && (
         <span className={`font-bold tracking-tight leading-none ${textClassName}`}>
-          <span className={tone === 'dark' ? 'text-white' : 'text-primary-dark'}>uni</span>
+          <span className={letters}>uni</span>
           <span className="brand-ai">Ai</span>
-          <span className={tone === 'dark' ? 'text-white' : 'text-primary-dark'}>verse</span>
+          <span className={letters}>verse</span>
         </span>
       )}
     </span>

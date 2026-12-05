@@ -2,14 +2,60 @@
 
 import { useState, useRef } from 'react'
 import Link from 'next/link'
-import { navLinks, serviceLinks } from '@/data/navigation.data'
+import { usePathname } from 'next/navigation'
+import { navLinks } from '@/data/navigation.data'
+import { offerings } from '@/data/offerings.data'
 import AuthButton from '@/components/auth/AuthButton'
 import BrandLogo from '@/components/BrandLogo'
+import ThemeToggle from '@/components/academy/ThemeToggle'
 
-const Header = () => {
+// The Services dropdown sits after this many nav links (Home, About).
+const SERVICES_AFTER = navLinks.findIndex((l) => l.label === 'About') + 1
+
+// Mentorship (training and courses) has its own top-level "Academy" link, so the menu lists the other services.
+const menuServices = offerings.filter((o) => o.id !== 'mentorship')
+
+/** Colours per variant: "deck" is the dark site header; "academy" follows the Academy light/dark theme. */
+const styles = {
+  deck: {
+    bar: 'bg-primary-dark/95 backdrop-blur-sm border-b border-primary-light/20',
+    link: 'text-secondary hover:text-primary-light',
+    active: 'text-primary-light',
+    panel: 'bg-[#070b18] border-white/10',
+    item: 'hover:bg-white/[0.06]',
+    icon: 'bg-white/[0.06] border-white/10',
+    itemTitle: 'text-white group-hover:text-amber-200',
+    itemText: 'text-white/55',
+    panelLink: 'text-primary-light hover:text-white hover:bg-white/[0.04] border-white/10',
+    cta: 'bg-primary hover:bg-primary-light text-secondary hover:shadow-lg hover:shadow-primary-light/50',
+    mobilePanel: 'bg-primary/30',
+    mobileAll: 'bg-primary hover:bg-primary-light text-secondary',
+  },
+  academy: {
+    bar: 'bg-a-paper/85 backdrop-blur-xl border-b border-a-line',
+    link: 'text-a-ink/80 hover:text-a-ink',
+    active: 'text-a-ink',
+    panel: 'bg-a-card border-a-line',
+    item: 'hover:bg-a-sunk',
+    icon: 'bg-a-sunk border-a-line',
+    itemTitle: 'text-a-ink group-hover:text-a-brand',
+    itemText: 'text-a-muted',
+    panelLink: 'text-a-brand hover:bg-a-sunk border-a-line',
+    cta: 'bg-a-ink text-a-paper hover:bg-a-brand hover:text-a-on-brand',
+    mobilePanel: 'bg-a-sunk',
+    mobileAll: 'bg-a-ink text-a-paper',
+  },
+}
+
+const Header = ({ variant = 'deck' }: { variant?: 'deck' | 'academy' }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const pathname = usePathname()
+  const s = styles[variant]
+  const academy = variant === 'academy'
+
+  const isActive = (href: string) => href !== '/' && !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
 
   const handleMouseEnter = () => {
     if (closeTimeoutRef.current) {
@@ -25,34 +71,38 @@ const Header = () => {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-primary-dark/95 backdrop-blur-sm border-b border-primary-light/20">
+    <header className={`fixed top-0 left-0 right-0 z-50 ${s.bar}`}>
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" aria-label="uniAiverse home" className="flex items-center">
-            <BrandLogo size={48} />
+          <Link href="/" aria-label="uniAiverse home" className={`flex items-center ${academy ? 'text-a-ink' : ''}`}>
+            <BrandLogo size={48} tone={academy ? 'inherit' : 'dark'} />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap">
+            {navLinks.map((link, i) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-secondary hover:text-primary-light transition-colors duration-300 font-medium"
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                className={`${i < SERVICES_AFTER ? 'order-1' : 'order-3'} ${isActive(link.href) ? s.active : s.link} transition-colors duration-300 font-medium`}
               >
                 {link.label}
               </Link>
             ))}
 
-            {/* Services Dropdown */}
+            {/* Services Dropdown (sits after About) */}
             <div
-              className="relative"
+              className="relative order-2"
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
               <button
-                className="text-secondary hover:text-primary-light transition-colors duration-300 font-medium flex items-center space-x-1"
+                type="button"
+                aria-expanded={isServicesOpen}
+                onClick={() => setIsServicesOpen(!isServicesOpen)}
+                className={`${s.link} transition-colors duration-300 font-medium flex items-center space-x-1`}
               >
                 <span>Services</span>
                 <svg
@@ -68,98 +118,80 @@ const Header = () => {
                 </svg>
               </button>
 
-              {/* Dropdown Menu - 2 Column Layout */}
               {isServicesOpen && (
-                <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-[680px] bg-primary-dark/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-primary-light/30 overflow-hidden animate-fade-in">
-                  <div className="p-4">
-                    <div className="grid grid-cols-2 gap-2">
-                      {serviceLinks.map((service, index) => (
-                        <Link
-                          key={index}
-                          href={service.href}
-                          className="flex items-center space-x-3 px-4 py-3 hover:bg-primary/50 rounded-xl transition-all duration-300 group"
-                          onClick={() => setIsServicesOpen(false)}
-                        >
-                          <span className="text-2xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
-                            {service.icon}
-                          </span>
-                          <span className="text-secondary text-sm font-medium group-hover:text-primary-light transition-colors duration-300">
-                            {service.title}
+                <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[380px] whitespace-normal rounded-2xl shadow-2xl border p-2 animate-fade-in ${s.panel}`}>
+                  <ul>
+                    {menuServices.map((o) => (
+                      <li key={o.id}>
+                        <Link href={`/services#${o.id}`} onClick={() => setIsServicesOpen(false)}
+                          className={`group flex items-start gap-4 rounded-xl p-3 transition-colors ${s.item}`}>
+                          <span className={`w-10 h-10 shrink-0 rounded-lg border flex items-center justify-center text-lg ${s.icon}`} aria-hidden="true">{o.icon}</span>
+                          <span>
+                            <span className={`block font-semibold transition-colors ${s.itemTitle}`}>{o.title}</span>
+                            <span className={`block text-sm leading-snug ${s.itemText}`}>{o.tagline}</span>
                           </span>
                         </Link>
-                      ))}
-                    </div>
-                    {/* View All Services Link */}
-                    <div className="mt-3 pt-3 border-t border-primary-light/20">
-                      <Link
-                        href="/services"
-                        className="flex items-center justify-center space-x-2 px-4 py-3 bg-primary hover:bg-primary-light rounded-xl transition-all duration-300 group"
-                        onClick={() => setIsServicesOpen(false)}
-                      >
-                        <span className="text-secondary font-semibold">View All Services</span>
-                        <svg
-                          className="w-4 h-4 text-secondary group-hover:translate-x-1 transition-transform duration-300"
-                          fill="none"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path d="M9 5l7 7-7 7"></path>
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/services" onClick={() => setIsServicesOpen(false)}
+                    className={`block mt-1 rounded-xl px-3 py-2.5 text-sm font-semibold border-t transition-colors ${s.panelLink}`}>
+                    View all services →
+                  </Link>
                 </div>
               )}
             </div>
 
+            {academy && <div className="order-4"><ThemeToggle /></div>}
 
-
-            <AuthButton />
+            <div className="order-4"><AuthButton tone={variant} /></div>
 
             <Link
-              href="/#contact"
-              className="bg-primary hover:bg-primary-light text-secondary px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary-light/50"
+              href={academy ? '#enquire' : '/#contact'}
+              className={`order-4 px-6 py-2 rounded-full font-semibold transition-all duration-300 ${s.cta}`}
             >
-              Get Started
+              {academy ? 'Enquire' : 'Get Started'}
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-secondary focus:outline-none"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          {/* Mobile: theme switch + menu button */}
+          <div className="lg:hidden flex items-center gap-3">
+            {academy && <ThemeToggle />}
+            <button
+              className={`focus:outline-none ${academy ? 'text-a-ink' : 'text-secondary'}`}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? (
-                <path d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                {isMenuOpen ? (
+                  <path d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4">
-            <div className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
+          <div className="lg:hidden mt-4 pb-4">
+            <div className="flex flex-col gap-4">
+              {navLinks.map((link, i) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-secondary hover:text-primary-light transition-colors duration-300 font-medium"
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  className={`${i < SERVICES_AFTER ? 'order-1' : 'order-3'} ${isActive(link.href) ? s.active : s.link} transition-colors duration-300 font-medium`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
@@ -167,10 +199,12 @@ const Header = () => {
               ))}
 
               {/* Mobile Services Dropdown */}
-              <div>
+              <div className="order-2">
                 <button
+                  type="button"
+                  aria-expanded={isServicesOpen}
                   onClick={() => setIsServicesOpen(!isServicesOpen)}
-                  className="text-secondary hover:text-primary-light transition-colors duration-300 font-medium flex items-center space-x-1 w-full"
+                  className={`${s.link} transition-colors duration-300 font-medium flex items-center space-x-1 w-full`}
                 >
                   <span>Services</span>
                   <svg
@@ -187,33 +221,35 @@ const Header = () => {
                 </button>
 
                 {isServicesOpen && (
-                  <div className="mt-3 ml-4 space-y-2 bg-primary/30 rounded-xl p-3 max-h-96 overflow-y-auto">
-                    {serviceLinks.map((service, index) => (
+                  <div className={`mt-3 ml-4 space-y-1 rounded-xl p-3 ${s.mobilePanel}`}>
+                    {menuServices.map((o) => (
                       <Link
-                        key={index}
-                        href={service.href}
-                        className="flex items-center space-x-2 text-secondary hover:text-primary-light transition-colors duration-300 py-2"
+                        key={o.id}
+                        href={`/services#${o.id}`}
+                        className={`flex items-center gap-3 transition-colors duration-300 py-2 ${s.link}`}
                         onClick={() => {
                           setIsMenuOpen(false)
                           setIsServicesOpen(false)
                         }}
                       >
-                        <span className="text-xl">{service.icon}</span>
-                        <span className="text-sm">{service.title}</span>
+                        <span className="text-lg" aria-hidden="true">{o.icon}</span>
+                        <span>
+                          <span className="block text-sm font-semibold">{o.title}</span>
+                          <span className={`block text-xs ${s.itemText}`}>{o.tagline}</span>
+                        </span>
                       </Link>
                     ))}
-                    {/* View All Services Link */}
                     <Link
                       href="/services"
-                      className="flex items-center justify-center space-x-2 bg-primary hover:bg-primary-light rounded-lg py-3 mt-3 transition-all duration-300"
+                      className={`flex items-center justify-center space-x-2 rounded-lg py-3 mt-3 font-semibold text-sm transition-all duration-300 ${s.mobileAll}`}
                       onClick={() => {
                         setIsMenuOpen(false)
                         setIsServicesOpen(false)
                       }}
                     >
-                      <span className="text-secondary font-semibold text-sm">View All Services</span>
+                      <span>View All Services</span>
                       <svg
-                        className="w-4 h-4 text-secondary"
+                        className="w-4 h-4"
                         fill="none"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -228,14 +264,14 @@ const Header = () => {
                 )}
               </div>
 
-              <AuthButton mobile onNavigate={() => setIsMenuOpen(false)} />
+              <div className="order-4"><AuthButton tone={variant} mobile onNavigate={() => setIsMenuOpen(false)} /></div>
 
               <Link
-                href="/#contact"
-                className="bg-primary hover:bg-primary-light text-secondary px-6 py-2 rounded-full font-semibold transition-all duration-300 text-center"
+                href={academy ? '#enquire' : '/#contact'}
+                className={`order-4 px-6 py-2 rounded-full font-semibold transition-all duration-300 text-center ${s.cta}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Get Started
+                {academy ? 'Enquire' : 'Get Started'}
               </Link>
             </div>
           </div>
@@ -246,4 +282,3 @@ const Header = () => {
 }
 
 export default Header
-

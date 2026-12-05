@@ -1,3 +1,5 @@
+import type { Offering } from './offerings.data'
+
 export interface Service {
     title: string
     description: string
@@ -26,7 +28,7 @@ export const coreServices: Service[] = [
     title: 'Training and Mentorship',
     description: 'Corporate AI training catalogue: 25 courses in 10 tracks, from AI for every employee to GenAI and agentic AI engineering, plus a 3-month career cohort for individuals.',
     icon: '🥇',
-    href: '/services/training',
+    href: '/academy',
     whatsIncluded: [
         'Tracks for every role: leaders, business, sales, marketing, engineers, data and risk teams',
         'Levels L1 awareness to L4 advanced',
@@ -88,19 +90,6 @@ export const coreServices: Service[] = [
             'Smart document Q&A systems'
         ],
         deliverables: 'Design → Build → Deploy → Monitor'
-    },
-    {
-        title: 'Data Engineering, Dashboards & Predictive Analytics',
-        description: 'Make data useful. Make decisions faster. We clean, transform, and analyze your data to reveal insights and predict future outcomes.',
-        icon: '📊',
-        useCases: [
-            'Sales forecasting',
-            'Inventory optimization',
-            'Customer churn prediction',
-            'Market insights dashboards',
-            'KPI monitoring'
-        ],
-        tools: 'Python, SQL, Power BI, BigQuery, Snowflake, etc.'
     }
 ]
 
@@ -139,34 +128,6 @@ export const advancedServices: Service[] = [
             'Recruitment screening AI',
             'HR chatbot',
             'Proposal & email generation systems'
-        ]
-    }
-]
-
-// Executive & Enterprise Services
-export const enterpriseServices: Service[] = [
-    {
-        title: 'AI Transformation Consulting',
-        description: 'End-to-end guidance to make your company AI-driven. We act as your fractional AI team — from strategy to implementation to training.',
-        icon: '🏢',
-        whatsIncluded: [
-            'Vision & roadmap',
-            'Pilot projects',
-            'AI governance',
-            'Tool selection',
-            'Monthly advisory'
-        ]
-    },
-    {
-        title: 'AI Governance, Safety & Compliance',
-        description: 'Responsible, secure, and compliant AI adoption. We help companies design safe AI workflows, especially in regulated domains.',
-        icon: '🛡️',
-        whatsIncluded: [
-            'AI policy development',
-            'Risk assessment',
-            'Model audit',
-            'Data privacy guidance',
-            'Compliance documentation'
         ]
     }
 ]
@@ -211,7 +172,6 @@ export const productizedPackages: Service[] = [
 export const servicesData: Service[] = [
     ...coreServices,
     ...advancedServices,
-    ...enterpriseServices
 ]
 
 // Service categories for organized display
@@ -225,11 +185,6 @@ export const serviceCategories: ServiceCategory[] = [
         categoryTitle: 'Advanced Services',
         categoryIcon: '⚡',
         services: advancedServices
-    },
-    {
-        categoryTitle: 'Executive & Enterprise Services',
-        categoryIcon: '🏢',
-        services: enterpriseServices
     },
     {
         categoryTitle: 'Productized Packages',
@@ -264,9 +219,9 @@ export const servicesPageData = {
 }
 
 
-// Homepage carousel: services grouped under the four core pillars (data/pillars.data.ts), in pillar order.
+// Homepage carousel: services grouped under the three services (data/offerings.data.ts), in that order.
 export interface ShowcaseService {
-    pillar: 'strategy' | 'engineering' | 'training' | 'academy'
+    service: Offering['id']
     title: string
     icon: string
     href: string
@@ -277,25 +232,7 @@ export interface ShowcaseService {
 
 export const serviceShowcase: ShowcaseService[] = [
     {
-        pillar: 'strategy',
-        title: 'AI Strategy & Roadmap',
-        icon: '🎯',
-        href: '/services/ai-strategy',
-        blurb: 'Turn AI from a buzzword into a clear, actionable plan for your business.',
-        points: ['AI maturity & high-value use cases', 'Feasibility and investment case', 'Adoption roadmap'],
-        gradient: 'from-slate-900 via-blue-900 to-blue-600',
-    },
-    {
-        pillar: 'strategy',
-        title: 'AI Readiness Audit',
-        icon: '🔬',
-        href: '/tools/readiness-audit',
-        blurb: 'Score your organisation across strategy, data, technology, people, process and governance.',
-        points: ['Free self-assessment', 'Prioritised 90-day roadmap', 'Downloadable report'],
-        gradient: 'from-indigo-950 via-blue-900 to-sky-600',
-    },
-    {
-        pillar: 'engineering',
+        service: 'engineering',
         title: 'AI Automation & Workflows',
         icon: '⚙️',
         href: '/services/ai-automation',
@@ -304,7 +241,7 @@ export const serviceShowcase: ShowcaseService[] = [
         gradient: 'from-indigo-900 via-blue-800 to-cyan-600',
     },
     {
-        pillar: 'engineering',
+        service: 'engineering',
         title: 'AI Chatbots & Assistants',
         icon: '💬',
         href: '/services/ai-chatbots',
@@ -313,7 +250,7 @@ export const serviceShowcase: ShowcaseService[] = [
         gradient: 'from-blue-900 via-blue-700 to-sky-500',
     },
     {
-        pillar: 'engineering',
+        service: 'engineering',
         title: 'Custom LLM Integrations',
         icon: '🤖',
         href: '/services/llm-integration',
@@ -322,7 +259,7 @@ export const serviceShowcase: ShowcaseService[] = [
         gradient: 'from-purple-900 via-indigo-800 to-blue-600',
     },
     {
-        pillar: 'engineering',
+        service: 'engineering',
         title: 'RAG Systems',
         icon: '🔍',
         href: '/services/rag-systems',
@@ -331,7 +268,7 @@ export const serviceShowcase: ShowcaseService[] = [
         gradient: 'from-slate-900 via-indigo-900 to-violet-600',
     },
     {
-        pillar: 'engineering',
+        service: 'engineering',
         title: 'Agentic AI Systems',
         icon: '🧠',
         href: '/services/agentic-ai',
@@ -340,16 +277,7 @@ export const serviceShowcase: ShowcaseService[] = [
         gradient: 'from-indigo-950 via-purple-800 to-fuchsia-600',
     },
     {
-        pillar: 'engineering',
-        title: 'Data Engineering & Analytics',
-        icon: '📊',
-        href: '/services/data-analytics',
-        blurb: 'Clean, connected data and dashboards that reveal insights and predict outcomes.',
-        points: ['Sales forecasting', 'Churn prediction', 'KPI dashboards'],
-        gradient: 'from-blue-950 via-blue-800 to-teal-500',
-    },
-    {
-        pillar: 'engineering',
+        service: 'engineering',
         title: 'MLOps & Deployment',
         icon: '🚀',
         href: '/services/mlops',
@@ -358,28 +286,46 @@ export const serviceShowcase: ShowcaseService[] = [
         gradient: 'from-slate-900 via-slate-700 to-blue-600',
     },
     {
-        pillar: 'training',
+        service: 'consultancy',
+        title: 'AI Strategy & Roadmap',
+        icon: '🎯',
+        href: '/services/ai-strategy',
+        blurb: 'Turn AI from a buzzword into a clear, actionable plan for your business.',
+        points: ['AI maturity & high-value use cases', 'Feasibility and investment case', 'Adoption roadmap'],
+        gradient: 'from-slate-900 via-blue-900 to-blue-600',
+    },
+    {
+        service: 'consultancy',
+        title: 'AI Readiness Audit',
+        icon: '🔬',
+        href: '/tools/readiness-audit',
+        blurb: 'Score your organisation across strategy, data, technology, people, process and governance.',
+        points: ['Free self-assessment', 'Prioritised 90-day roadmap', 'Downloadable report'],
+        gradient: 'from-indigo-950 via-blue-900 to-sky-600',
+    },
+    {
+        service: 'mentorship',
         title: 'Corporate AI Training',
         icon: '🎓',
-        href: '/services/training',
+        href: '/academy',
         blurb: 'Role-based learning: 25 courses across 10 tracks, from AI for every employee to agentic AI engineering.',
         points: ['Levels L1 awareness to L4 advanced', 'Customised to your context', 'Verified certificates'],
         gradient: 'from-blue-900 via-indigo-800 to-purple-600',
     },
     {
-        pillar: 'training',
+        service: 'mentorship',
         title: 'Agentic AI & LLM Economics',
         icon: '🧩',
-        href: '/services/training#workshop',
+        href: '/academy/agentic-ai-llm-economics',
         blurb: 'A working workshop: build a grounded assistant and an agent on your own material, and learn what it costs.',
         points: ['1 or 2 days, onsite or virtual', 'Every lab: no-code + code path', 'Runnable demos'],
         gradient: 'from-slate-950 via-amber-900 to-amber-600',
     },
     {
-        pillar: 'academy',
+        service: 'mentorship',
         title: 'GenAI & Agentic AI Engineer Cohort',
         icon: '🚀',
-        href: '/services/training#track-individual',
+        href: '/academy/genai-agentic-cohort',
         blurb: '12-week mentorship for professionals moving into AI engineering.',
         points: ['Capstone projects', 'Deployment & evaluation', 'Interview preparation'],
         gradient: 'from-indigo-950 via-violet-800 to-cyan-600',
