@@ -4,12 +4,12 @@ export const heroData = {
         text: 'Chartering a New Era in AI',
     },
     heading: {
-        prefix: 'Don\'t worry -',
-        highlight: 'uniAiverse',
-        suffix: 'is your trusted partner',
+        prefix: 'Stop piloting AI.',
+        highlight: 'Start shipping it.',
+        suffix: '',
     },
     subheading:
-        'We guide you from vision to execution with expert AI consulting, solution design, development, and long-term support. From Generative AI and NLP to MLOps, Data Science, and Computer Vision.',
+        'We build AI products and full-stack applications, advise on the AI projects you are planning, and train your people to run them.',
     tagline: {
         main: 'You dream it. We deliver it.',
         sub: 'Let\'s make AI your business\'s best decision ever.',
@@ -26,15 +26,15 @@ export const heroData = {
     },
     stats: [
         {
-            value: '10-40%',
+            value: '10–40%',
             label: 'ROI Gains',
         },
         {
-            value: '100+',
+            value: '30+',
             label: 'Projects',
         },
         {
-            value: '50+',
+            value: '10+',
             label: 'Clients',
         },
         {

@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import ProviderButtons from '@/components/auth/ProviderButtons'
-import { enabledProviders } from '@/lib/auth'
+import AdminEmailCode from '@/components/auth/AdminEmailCode'
+import { emailCodeEnabled, enabledProviders } from '@/lib/auth'
+import { adminEmailDomains } from '@/lib/admin-emails'
 import BrandLogo from '@/components/BrandLogo'
 
 export const metadata: Metadata = { title: 'Admin sign-in - uniAiverse' }
 
-// Admins sign in with Google (or GitHub) like everyone else; access is granted on the server to the
-// emails in ADMIN_EMAILS or at a domain in ADMIN_EMAIL_DOMAINS (see lib/admin.ts).
+// Admins sign in with a code emailed to their work address, or with Google/GitHub. Access is granted on
+// the server to the emails in ADMIN_EMAILS or at a domain in ADMIN_EMAIL_DOMAINS (see lib/admin-emails.ts).
 export default function AdminLogin() {
+  const showEmail = emailCodeEnabled()
   return (
     <div className="min-h-screen bg-[#0A0F1E] flex items-center justify-center p-4 relative overflow-hidden">
       {/* Background glow */}
@@ -28,7 +31,17 @@ export default function AdminLogin() {
           <h2 className="text-xl font-bold text-white text-center mb-1">Welcome back</h2>
           <p className="text-slate-400 text-sm text-center mb-8">Sign in with an approved admin account</p>
 
-          <ProviderButtons providers={enabledProviders} next="/admin/dashboard" />
+          {showEmail && (
+            <>
+              <AdminEmailCode domains={adminEmailDomains()} next="/admin/dashboard" />
+              {enabledProviders.length > 0 && (
+                <div className="flex items-center gap-3 my-6 text-xs uppercase tracking-widest text-slate-500">
+                  <span className="h-px flex-1 bg-slate-700/60" />or<span className="h-px flex-1 bg-slate-700/60" />
+                </div>
+              )}
+            </>
+          )}
+          {(enabledProviders.length > 0 || !showEmail) && <ProviderButtons providers={enabledProviders} next="/admin/dashboard" />}
         </div>
       </div>
     </div>

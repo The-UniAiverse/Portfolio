@@ -1,9 +1,10 @@
 'use client'
 
 import { createAuthClient } from 'better-auth/react'
+import { emailOTPClient } from 'better-auth/client/plugins'
 import { safeNext } from './safe-next'
 
-export const authClient = createAuthClient()
+export const authClient = createAuthClient({ plugins: [emailOTPClient()] })
 export const { useSession, signOut } = authClient
 
 export type Provider = 'google' | 'github'

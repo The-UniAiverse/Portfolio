@@ -4,14 +4,9 @@
 import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { auth } from './auth'
+import { isAdminEmail } from './admin-emails'
 
-const list = (v: string | undefined) => (v || '').split(',').map((e) => e.trim().toLowerCase().replace(/^@/, '')).filter(Boolean)
-
-export function isAdminEmail(email: string): boolean {
-  const e = email.trim().toLowerCase()
-  const domain = e.slice(e.lastIndexOf('@') + 1)
-  return list(process.env.ADMIN_EMAILS).includes(e) || list(process.env.ADMIN_EMAIL_DOMAINS).includes(domain)
-}
+export { isAdminEmail }
 
 export async function getAdmin() {
   const session = await auth.api.getSession({ headers: await headers() })

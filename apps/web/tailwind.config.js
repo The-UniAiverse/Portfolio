@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // `dark:` follows <html data-theme="dark">, set by the Academy theme toggle (only Academy pages use it).
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -22,7 +24,23 @@ module.exports = {
         accent: {
           blue: '#2563EB', // Accent Blue (blue-600)
           darkBlue: '#1E3A8A', // Dark Blue (blue-900)
-        }
+        },
+        // Academy theme (light by default, dark via <html data-theme="dark">). Tokens live in app/globals.css.
+        a: {
+          paper: 'rgb(var(--a-paper) / <alpha-value>)',
+          card: 'rgb(var(--a-card) / <alpha-value>)',
+          sunk: 'rgb(var(--a-sunk) / <alpha-value>)',
+          ink: 'rgb(var(--a-ink) / <alpha-value>)',
+          muted: 'rgb(var(--a-muted) / <alpha-value>)',
+          line: 'rgb(var(--a-line) / <alpha-value>)',
+          brand: 'rgb(var(--a-brand) / <alpha-value>)',
+          'on-brand': 'rgb(var(--a-on-brand) / <alpha-value>)',
+          'brand-soft': 'rgb(var(--a-brand-soft) / <alpha-value>)',
+          accent: 'rgb(var(--a-accent) / <alpha-value>)',
+          'accent-soft': 'rgb(var(--a-accent-soft) / <alpha-value>)',
+          success: 'rgb(var(--a-success) / <alpha-value>)',
+          'success-soft': 'rgb(var(--a-success-soft) / <alpha-value>)',
+        },
       },
       // Deck theme: surfaces and text colours come from CSS variables (app/globals.css), so the same
       // class names render the dark "deck" look. Text-on-dark (text-secondary) stays white.
@@ -52,6 +70,7 @@ module.exports = {
       fontFamily: {
         outfit: ['var(--font-outfit)', 'sans-serif'],
         inter: ['var(--font-inter)', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
       },
     },
   },

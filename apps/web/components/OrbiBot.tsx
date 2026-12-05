@@ -70,7 +70,7 @@ const OrbiBot = () => {
   return (
     <>
       {/* Chat Bubble */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="orbibot fixed bottom-6 right-6 z-50">
         {isOpen && (
           <div className="absolute bottom-20 right-0 w-[calc(100vw-3rem)] sm:w-96 bg-[#0b1020] rounded-2xl shadow-2xl border border-white/10 overflow-hidden flex flex-col h-96 animate-in fade-in slide-in-from-bottom-2 duration-300">
             {/* Header */}

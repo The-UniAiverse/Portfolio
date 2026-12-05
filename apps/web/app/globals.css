@@ -18,6 +18,57 @@
   --dark-blue: #0F172A;
   --light-blue: #3B82F6;
   --accent-blue: #2563EB;
+
+  /* Academy theme tokens (light). Used only by the a-* Tailwind colours, so the rest of the
+     site keeps its deck look whatever data-theme says. */
+  --a-paper: 250 248 244;        /* warm off-white page   #faf8f4 */
+  --a-card: 255 255 255;
+  --a-sunk: 243 240 233;         /* quiet bands           #f3f0e9 */
+  --a-ink: 23 24 28;             /* text                  #17181c */
+  --a-muted: 88 92 104;          /* secondary text        #585c68 */
+  --a-line: 228 224 215;         /* hairlines             #e4e0d7 */
+  --a-brand: 37 76 219;          /* uniAiverse blue       #254cdb */
+  --a-on-brand: 255 255 255;
+  --a-brand-soft: 233 238 252;
+  --a-accent: 196 120 10;        /* warm amber            #c4780a */
+  --a-accent-soft: 252 242 222;
+  --a-success: 21 122 80;        /* placed / hired        #157a50 */
+  --a-success-soft: 224 243 233;
+}
+
+html[data-theme='dark'] {
+  --a-paper: 14 15 18;           /* #0e0f12, warm near-black, not pure black */
+  --a-card: 23 25 30;
+  --a-sunk: 18 20 24;
+  --a-ink: 236 234 229;
+  --a-muted: 160 164 175;
+  --a-line: 44 47 56;
+  --a-brand: 129 160 255;
+  --a-on-brand: 11 13 20;
+  --a-brand-soft: 30 37 64;
+  --a-accent: 240 184 92;
+  --a-accent-soft: 50 40 22;
+  --a-success: 98 205 150;
+  --a-success-soft: 22 46 35;
+}
+
+.academy {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] .academy {
+  color-scheme: dark;
+}
+
+/* Theme switch: fade colours briefly, only while the toggle is flipping the theme. */
+html.theme-switching .academy,
+html.theme-switching .academy * {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.2s ease !important;
+}
+
+/* Under academy pages, keep overscroll and the page canvas the academy colour. */
+html:has(.academy) body {
+  background: rgb(var(--a-paper));
 }
 
 * {
@@ -83,10 +134,10 @@ html {
 }
 
 @layer base {
-  /* Form fields default to the dark surface; utilities still override. */
-  input:not([type='checkbox']):not([type='radio']):not([type='range']),
-  textarea,
-  select {
+  /* Form fields default to the dark surface; utilities still override. Academy pages style their own fields. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.academy *),
+  textarea:not(.academy *),
+  select:not(.academy *) {
     background-color: rgb(var(--c-surface));
     color: rgb(var(--c-ink));
   }
@@ -212,3 +263,31 @@ html {
 @keyframes brand-pop { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes brand-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 0.65; transform: scale(1.08); } }
 @keyframes brand-shimmer { 0%, 60% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+/* ── Academy (app/academy, components/academy) ─────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-marquee { animation: marquee 48s linear infinite; }
+.marquee:hover .animate-marquee,
+.marquee:focus-within .animate-marquee { animation-play-state: paused; }
+.animate-rise-in { animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* Accordion chevron for <details> FAQs. */
+.academy details[open] > summary .faq-chevron { transform: rotate(45deg); }
+.academy summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-rise-in { animation: none; }
+}
+/* Lift the chat launcher above the Academy course page's bottom bar on phones. */
+@media (max-width: 767px) {
+  html:has(.mobile-enquire-bar) .orbibot { bottom: 5.5rem; }
+}

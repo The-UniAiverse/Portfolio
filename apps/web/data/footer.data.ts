@@ -5,15 +5,8 @@ export interface SocialLink {
   icon: string
 }
 
-export const footerServices = [
-  'AI and ML',
-  'Data Science',
-  'NLP',
-  'Computer Vision',
-  'Generative AI Development',
-  'MLOps & Deployment',
-  'AI Consulting',
-]
+// Footer "Services" column: the three services (data/offerings.data.ts).
+export { offerings as footerServices } from './offerings.data'
 
 export const footerCompany = [
   'About Us',

@@ -6,7 +6,13 @@ import { usePathname, useRouter } from 'next/navigation'
 import { clearApiToken, signOut, useSession } from '@/lib/auth-client'
 
 /** Header control: "Sign in" when signed out; avatar + menu when signed in. */
-export default function AuthButton({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
+export default function AuthButton({ mobile = false, onNavigate, tone = 'deck' }: {
+  mobile?: boolean
+  onNavigate?: () => void
+  /** "academy" follows the Academy light/dark theme (components/Header.tsx). */
+  tone?: 'deck' | 'academy'
+}) {
+  const academy = tone === 'academy'
   const { data, isPending } = useSession()
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
@@ -17,7 +23,7 @@ export default function AuthButton({ mobile = false, onNavigate }: { mobile?: bo
   if (!data?.user) {
     return (
       <Link href={`/login?next=${encodeURIComponent(pathname)}`} onClick={onNavigate}
-        className="text-secondary hover:text-primary-light transition-colors duration-300 font-medium">
+        className={`${academy ? 'text-a-ink/80 hover:text-a-ink' : 'text-secondary hover:text-primary-light'} transition-colors duration-300 font-medium`}>
         Sign in
       </Link>
     )
@@ -44,8 +50,8 @@ export default function AuthButton({ mobile = false, onNavigate }: { mobile?: bo
   if (mobile) {
     return (
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-secondary text-sm">{avatar}{name || email}</span>
-        <button type="button" onClick={logout} className="text-primary-light font-medium text-sm">Sign out</button>
+        <span className={`flex items-center gap-2 text-sm ${academy ? 'text-a-ink' : 'text-secondary'}`}>{avatar}{name || email}</span>
+        <button type="button" onClick={logout} className={`font-medium text-sm ${academy ? 'text-a-brand' : 'text-primary-light'}`}>Sign out</button>
       </div>
     )
   }

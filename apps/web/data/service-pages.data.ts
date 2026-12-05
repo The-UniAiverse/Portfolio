@@ -230,50 +230,6 @@ export const servicePages: ServicePageData[] = [
         ]
     },
     {
-        slug: 'data-analytics',
-        icon: '📊',
-        subtitle: 'Data Intelligence',
-        title: 'Data Engineering, Dashboards & Predictive Analytics',
-        description: 'Make data useful. Make decisions faster. We clean, transform, and analyze your data to reveal insights and predict future outcomes.',
-        gradient: 'bg-gradient-to-br from-yellow-900 via-orange-800 to-red-600',
-        mainDescription: 'Transform raw data into actionable insights with advanced analytics and predictive modeling.',
-        features: [
-            {
-                icon: '📈',
-                title: 'Sales Forecasting',
-                description: 'Predict future revenue with ML-powered forecasting models.'
-            },
-            {
-                icon: '📦',
-                title: 'Inventory Optimization',
-                description: 'Optimize stock levels and reduce waste with predictive analytics.'
-            },
-            {
-                icon: '👥',
-                title: 'Customer Analytics',
-                description: 'Predict churn, segment customers, and personalize experiences.'
-            }
-        ],
-        technologies: ['Python', 'SQL', 'Power BI', 'Tableau', 'BigQuery', 'Snowflake', 'Apache Spark', 'TensorFlow'],
-        benefits: [
-            {
-                icon: '📊',
-                title: 'Data-Driven Decisions',
-                description: 'Make confident decisions backed by data'
-            },
-            {
-                icon: '🔮',
-                title: 'Predict Outcomes',
-                description: 'Anticipate trends and prepare accordingly'
-            },
-            {
-                icon: '💰',
-                title: 'Increase Revenue',
-                description: 'Identify opportunities and optimize operations'
-            }
-        ]
-    },
-    {
         slug: 'rag-systems',
         icon: '🔍',
         subtitle: 'Knowledge Intelligence',

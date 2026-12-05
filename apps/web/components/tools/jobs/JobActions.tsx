@@ -86,7 +86,7 @@ function FitResult({ m }: { m: JobMatch }) {
           <ul className="space-y-2">
             {m.recommended_courses.map((c) => (
               <li key={c.id} className="text-sm">
-                <Link href="/services/training" className="font-semibold underline underline-offset-4 hover:text-primary-lighter">{c.title}</Link>
+                <Link href="/academy#courses" className="font-semibold underline underline-offset-4 hover:text-primary-lighter">{c.title}</Link>
                 <span className="text-secondary/70"> · {c.hours} hrs · covers {c.covers.join(', ')}</span>
               </li>
             ))}
