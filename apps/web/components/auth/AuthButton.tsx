@@ -9,10 +9,10 @@ import { clearApiToken, signOut, useSession } from '@/lib/auth-client'
 export default function AuthButton({ mobile = false, onNavigate, tone = 'deck' }: {
   mobile?: boolean
   onNavigate?: () => void
-  /** "academy" follows the Academy light/dark theme (components/Header.tsx). */
-  tone?: 'deck' | 'academy'
+  /** "light" follows the light pages' light/dark theme (components/Header.tsx). */
+  tone?: 'deck' | 'light'
 }) {
-  const academy = tone === 'academy'
+  const light = tone === 'light'
   const { data, isPending } = useSession()
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
@@ -23,7 +23,7 @@ export default function AuthButton({ mobile = false, onNavigate, tone = 'deck' }
   if (!data?.user) {
     return (
       <Link href={`/login?next=${encodeURIComponent(pathname)}`} onClick={onNavigate}
-        className={`${academy ? 'text-a-ink/80 hover:text-a-ink' : 'text-secondary hover:text-primary-light'} transition-colors duration-300 font-medium`}>
+        className={`${light ? 'text-a-ink/80 hover:text-a-ink' : 'text-secondary hover:text-primary-light'} transition-colors duration-300 font-medium`}>
         Sign in
       </Link>
     )
@@ -50,8 +50,8 @@ export default function AuthButton({ mobile = false, onNavigate, tone = 'deck' }
   if (mobile) {
     return (
       <div className="flex items-center justify-between">
-        <span className={`flex items-center gap-2 text-sm ${academy ? 'text-a-ink' : 'text-secondary'}`}>{avatar}{name || email}</span>
-        <button type="button" onClick={logout} className={`font-medium text-sm ${academy ? 'text-a-brand' : 'text-primary-light'}`}>Sign out</button>
+        <span className={`flex items-center gap-2 text-sm ${light ? 'text-a-ink' : 'text-secondary'}`}>{avatar}{name || email}</span>
+        <button type="button" onClick={logout} className={`font-medium text-sm ${light ? 'text-a-brand' : 'text-primary-light'}`}>Sign out</button>
       </div>
     )
   }

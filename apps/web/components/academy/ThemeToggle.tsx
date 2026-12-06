@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
 const readTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 const serverTheme = (): Theme => 'light'
 
-/** Sun/moon switch for the Academy pages. */
+/** Sun/moon switch for the light pages (Academy, Work). */
 export default function ThemeToggle({ className = '' }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, readTheme, serverTheme)
 

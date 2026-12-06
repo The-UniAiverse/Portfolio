@@ -7,7 +7,7 @@ import { allCourses, brochure, cohortCourse, courseHref, tracks } from '@/data/t
 import CourseExplorer from '@/components/academy/CourseExplorer'
 import EnquiryForm from '@/components/academy/EnquiryForm'
 import PlacementWall from '@/components/academy/PlacementWall'
-import { Check, Eyebrow, Faq, LevelPill, SampleTag, SectionTitle } from '@/components/academy/ui'
+import { Check, Eyebrow, Faq, LearnerPhoto, LevelPill, SampleTag, SectionTitle } from '@/components/academy/ui'
 
 export const metadata: Metadata = {
   title: 'Academy: AI courses and mentorship | uniAiverse',
@@ -19,10 +19,10 @@ const corporateCount = allCourses.filter((c) => !c.track.individual).length
 
 function AvatarStack({ people }: { people: Placement[] }) {
   return (
-    <div className="flex -space-x-3">
+    <div className="flex -space-x-2">
       {people.map((p) => (
         <span key={p.id} className="relative h-11 w-11 overflow-hidden rounded-full ring-[3px] ring-a-paper">
-          <Image src={p.photo} alt="" fill sizes="44px" className="object-cover" />
+          <LearnerPhoto p={p} sizes="44px" small />
         </span>
       ))}
     </div>
@@ -35,23 +35,23 @@ function HeroCollage({ people }: { people: Placement[] }) {
   return (
     <div className="relative mx-auto aspect-[5/5.4] w-full max-w-[560px]">
       <div className="absolute left-[18%] top-0 h-[74%] w-[60%] overflow-hidden rounded-[2.5rem] bg-a-sunk shadow-[0_40px_80px_-40px_rgba(23,24,28,0.45)]">
-        <Image src={a.photo} alt="" fill priority sizes="(min-width: 1024px) 340px, 60vw" className="object-cover" />
+        <Image src={a.photo!} alt="" fill priority sizes="(min-width: 1024px) 340px, 60vw" className="object-cover" />
         {a.sample && <SampleTag className="absolute right-4 top-4" />}
       </div>
       <div className="absolute bottom-0 left-0 h-[42%] w-[40%] overflow-hidden rounded-[2rem] bg-a-sunk ring-8 ring-a-paper">
-        <Image src={b.photo} alt="" fill sizes="(min-width: 1024px) 220px, 40vw" className="object-cover" />
+        <Image src={b.photo!} alt="" fill sizes="(min-width: 1024px) 220px, 40vw" className="object-cover" />
       </div>
       <div className="absolute bottom-[6%] right-0 h-[38%] w-[36%] overflow-hidden rounded-[2rem] bg-a-sunk ring-8 ring-a-paper">
-        <Image src={c.photo} alt="" fill sizes="(min-width: 1024px) 200px, 36vw" className="object-cover" />
+        <Image src={c.photo!} alt="" fill sizes="(min-width: 1024px) 200px, 36vw" className="object-cover" />
       </div>
 
       {/* outcome cards */}
       <div className="animate-rise-in absolute right-[-2%] top-[10%] w-56 rounded-2xl border border-a-line bg-a-card/95 p-4 shadow-xl backdrop-blur [animation-delay:250ms]">
         <p className="text-xs font-semibold uppercase tracking-wider text-a-success">Placed</p>
         <p className="mt-1 font-display text-2xl text-a-ink">{formatLpa(a.packageLpa)}</p>
-        <p className="text-sm text-a-muted">{a.name} · {a.role}</p>
+        <p className="text-sm text-a-muted">{[a.name, a.role].filter(Boolean).join(' · ')}</p>
       </div>
-      <div className="animate-rise-in absolute left-[-4%] top-[44%] flex items-center gap-3 rounded-2xl border border-a-line bg-a-card/95 py-3 pl-3 pr-4 shadow-xl backdrop-blur [animation-delay:450ms]">
+      {b.before && b.role && <div className="animate-rise-in absolute left-[-4%] top-[44%] flex items-center gap-3 rounded-2xl border border-a-line bg-a-card/95 py-3 pl-3 pr-4 shadow-xl backdrop-blur [animation-delay:450ms]">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-a-brand-soft text-a-brand" aria-hidden="true">
           <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 14l4-4 3 3 7-7M13 6h4v4" /></svg>
         </span>
@@ -59,7 +59,7 @@ function HeroCollage({ people }: { people: Placement[] }) {
           <span className="block font-semibold text-a-ink">{b.before}</span>
           <span className="block text-a-muted">→ {b.role}</span>
         </span>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -87,7 +87,8 @@ function HeroCourses() {
 export default function AcademyPage() {
   const placed = visiblePlacements()
   const stats = placementStats(placed)
-  const companies = [...new Set(placed.map((p) => p.company))]
+  const withPhotos = placed.filter((p) => p.photo)
+  const companies = [...new Set(placed.map((p) => p.company).filter((c): c is string => !!c))]
   const voices = placed.filter((p) => p.quote).slice(0, 3)
 
   return (
@@ -118,8 +119,8 @@ export default function AcademyPage() {
                 <div className="mt-10 flex items-center gap-4">
                   <AvatarStack people={placed.slice(0, 5)} />
                   <p className="text-sm leading-snug text-a-muted">
-                    <span className="font-semibold text-a-ink">{stats.placed} learners</span> placed in AI roles,<br className="hidden sm:block" />{' '}
-                    up to <span className="font-semibold text-a-ink">{formatLpa(stats.highest)}</span>
+                    <span className="font-semibold text-a-ink">{stats.placed} learners</span> placed,<br className="hidden sm:block" />{' '}
+                    with packages up to <span className="font-semibold text-a-ink">{formatLpa(stats.highest)}</span>
                   </p>
                 </div>
               ) : null}
@@ -140,7 +141,7 @@ export default function AcademyPage() {
               </dl>
             </div>
 
-            {placed.length >= 3 ? <HeroCollage people={placed.slice(0, 3)} /> : <HeroCourses />}
+            {withPhotos.length >= 3 ? <HeroCollage people={withPhotos.slice(0, 3)} /> : <HeroCourses />}
           </div>
         </div>
       </section>
@@ -167,12 +168,12 @@ export default function AcademyPage() {
           <div className="container mx-auto px-6">
             <div className="mb-14 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
               <SectionTitle eyebrow="Placed learners" title={<>Real people. <span className="italic">Real offer letters.</span></>}
-                lead="Freshers, career switchers and people coming back after a break. They did the work; we made sure it showed." />
-              <dl className="grid grid-cols-3 divide-x divide-a-line rounded-3xl border border-a-line bg-a-card">
+                lead="They put in the work, built real projects and walked into interviews ready. These are the offers that followed." />
+              <dl className={`grid ${stats.companies ? 'grid-cols-3' : 'grid-cols-2'} divide-x divide-a-line rounded-3xl border border-a-line bg-a-card`}>
                 {[
                   [String(stats.placed), 'learners placed'],
                   [formatLpa(stats.highest), 'highest package'],
-                  [String(stats.companies), 'hiring companies'],
+                  ...(stats.companies ? [[String(stats.companies), 'hiring companies']] : []),
                 ].map(([v, l]) => (
                   <div key={l} className="px-5 py-5 md:px-8">
                     <dt className="sr-only">{l}</dt>
@@ -285,11 +286,11 @@ export default function AcademyPage() {
                   <blockquote className="mt-2 flex-1 font-display text-xl leading-relaxed text-a-ink">{v.quote}</blockquote>
                   <figcaption className="mt-8 flex items-center gap-4 border-t border-a-line pt-6">
                     <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
-                      <Image src={v.photo} alt="" fill sizes="48px" className="object-cover" />
+                      <LearnerPhoto p={v} sizes="48px" small />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold text-a-ink">{v.name}</span>
-                      <span className="block truncate text-sm text-a-muted">{v.role} · {formatLpa(v.packageLpa)}</span>
+                      <span className="block truncate text-sm text-a-muted">{[v.role, formatLpa(v.packageLpa)].filter(Boolean).join(' · ')}</span>
                     </span>
                     {v.sample && <SampleTag className="!bg-a-sunk !text-a-muted" />}
                   </figcaption>

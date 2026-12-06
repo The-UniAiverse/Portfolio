@@ -12,7 +12,7 @@ import CourseSubnav from '@/components/academy/CourseSubnav'
 import EnquiryForm from '@/components/academy/EnquiryForm'
 import MobileEnquireBar from '@/components/academy/MobileEnquireBar'
 import PlacementWall from '@/components/academy/PlacementWall'
-import { Check, Eyebrow, Faq, LevelPill, SampleTag, SectionTitle } from '@/components/academy/ui'
+import { Check, Eyebrow, Faq, LearnerPhoto, LevelPill, SampleTag, SectionTitle } from '@/components/academy/ui'
 import WorkshopDeck from '@/components/training/WorkshopDeck'
 
 export const dynamicParams = false
@@ -56,18 +56,18 @@ function Spotlight({ p }: { p: Placement }) {
   return (
     <figure className="relative ml-auto w-full max-w-[420px]">
       <div className="relative aspect-[4/4.4] overflow-hidden rounded-[2.5rem] bg-a-sunk shadow-[0_40px_80px_-40px_rgba(23,24,28,0.45)]">
-        <Image src={p.photo} alt="" fill priority sizes="420px" className="object-cover" />
+        <Image src={p.photo!} alt="" fill priority sizes="420px" className="object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" aria-hidden="true" />
         {p.sample && <SampleTag className="absolute right-4 top-4" />}
         <figcaption className="absolute inset-x-6 bottom-6 text-white">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{p.before}</p>
-          <p className="mt-1 font-display text-3xl leading-tight">{p.name}, now {p.role}</p>
+          {p.before && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{p.before}</p>}
+          <p className="mt-1 font-display text-3xl leading-tight">{p.role ? `${p.name}, now ${p.role}` : p.name}</p>
         </figcaption>
       </div>
       <div className="animate-rise-in absolute -left-10 top-10 rounded-2xl border border-a-line bg-a-card/95 px-5 py-4 shadow-xl backdrop-blur [animation-delay:300ms]">
         <p className="text-xs font-semibold uppercase tracking-wider text-a-success">Placed</p>
         <p className="mt-0.5 font-display text-2xl text-a-ink">{formatLpa(p.packageLpa)}</p>
-        <p className="text-sm text-a-muted">{p.company}</p>
+        {p.company && <p className="text-sm text-a-muted">{p.company}</p>}
       </div>
     </figure>
   )
@@ -97,7 +97,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const trackCourses = allCourses.filter((o) => o.track.id === c.track.id)
   const next = nextCourses(c.id, 3)
   const isWorkshop = c.id === WORKSHOP_COURSE_ID
-  const spotlight = placed[0]
+  const spotlight = placed.find((p) => p.photo)
 
   const facts = [
     { label: 'Duration', value: longDuration(c.duration) },
@@ -187,15 +187,17 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
 
           {placed.length >= 3 && (
             <div className="mt-8 flex items-center gap-4">
-              <div className="flex -space-x-3">
+              <div className="flex -space-x-2">
                 {placed.slice(0, 4).map((p) => (
                   <span key={p.id} className="relative h-10 w-10 overflow-hidden rounded-full ring-[3px] ring-a-paper">
-                    <Image src={p.photo} alt="" fill sizes="40px" className="object-cover" />
+                    <LearnerPhoto p={p} sizes="40px" small />
                   </span>
                 ))}
               </div>
               <p className="text-sm text-a-muted">
-                Learners from our courses now work as <span className="font-semibold text-a-ink">{placed[0].role}s</span> and more.{' '}
+                {placed[0].role
+                  ? <>Learners from our courses now work as <span className="font-semibold text-a-ink">{placed[0].role}s</span> and more.</>
+                  : <>Our learners have been placed with packages up to <span className="font-semibold text-a-ink">{formatLpa(Math.max(...placed.map((p) => p.packageLpa)))}</span>.</>}{' '}
                 <a href="#placements" className="font-semibold text-a-brand hover:underline underline-offset-4">Meet them</a>
               </p>
             </div>
@@ -357,7 +359,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <span className="font-display text-4xl text-a-ink">{formatLpa(Math.max(...placed.map((p) => p.packageLpa)))}</span>
               </p>
             </div>
-            <PlacementWall placements={placed} initial={4} />
+            <PlacementWall placements={placed} initial={5} />
           </div>
         </section>
       )}

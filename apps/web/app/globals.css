@@ -19,7 +19,7 @@
   --light-blue: #3B82F6;
   --accent-blue: #2563EB;
 
-  /* Academy theme tokens (light). Used only by the a-* Tailwind colours, so the rest of the
+  /* Light "paper" theme tokens (Academy, Work). Used only by the a-* Tailwind colours, so the rest of the
      site keeps its deck look whatever data-theme says. */
   --a-paper: 250 248 244;        /* warm off-white page   #faf8f4 */
   --a-card: 255 255 255;
@@ -52,22 +52,22 @@ html[data-theme='dark'] {
   --a-success-soft: 22 46 35;
 }
 
-.academy {
+.paper {
   color-scheme: light;
 }
 
-html[data-theme='dark'] .academy {
+html[data-theme='dark'] .paper {
   color-scheme: dark;
 }
 
 /* Theme switch: fade colours briefly, only while the toggle is flipping the theme. */
-html.theme-switching .academy,
-html.theme-switching .academy * {
+html.theme-switching .paper,
+html.theme-switching .paper * {
   transition: background-color 0.35s ease, border-color 0.35s ease, color 0.2s ease !important;
 }
 
-/* Under academy pages, keep overscroll and the page canvas the academy colour. */
-html:has(.academy) body {
+/* Under light pages, keep overscroll and the page canvas the paper colour. */
+html:has(.paper) body {
   background: rgb(var(--a-paper));
 }
 
@@ -134,10 +134,10 @@ html {
 }
 
 @layer base {
-  /* Form fields default to the dark surface; utilities still override. Academy pages style their own fields. */
-  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.academy *),
-  textarea:not(.academy *),
-  select:not(.academy *) {
+  /* Form fields default to the dark surface; utilities still override. Light (.paper) pages style their own fields. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.paper *),
+  textarea:not(.paper *),
+  select:not(.paper *) {
     background-color: rgb(var(--c-surface));
     color: rgb(var(--c-ink));
   }
@@ -264,7 +264,7 @@ html {
 @keyframes brand-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 0.65; transform: scale(1.08); } }
 @keyframes brand-shimmer { 0%, 60% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 
-/* ── Academy (app/academy, components/academy) ─────────────────────────────── */
+/* ── Light pages: Academy (app/academy) and Work (app/work) ─────────────────── */
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -282,8 +282,8 @@ html {
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 /* Accordion chevron for <details> FAQs. */
-.academy details[open] > summary .faq-chevron { transform: rotate(45deg); }
-.academy summary::-webkit-details-marker { display: none; }
+.paper details[open] > summary .faq-chevron { transform: rotate(45deg); }
+.paper summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee, .animate-rise-in { animation: none; }
 }
