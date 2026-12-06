@@ -1,21 +1,20 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { formatLpa, segments, type Placement, type Segment } from '@/data/placements.data'
 import { courseHref, findCourse } from '@/data/training.data'
-import { SampleTag } from './ui'
+import { LearnerPhoto, SampleTag } from './ui'
 
 export function PlacementCard({ p, priority = false }: { p: Placement; priority?: boolean }) {
-  const course = findCourse(p.courseId)
+  const course = p.courseId ? findCourse(p.courseId) : undefined
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-a-line bg-a-card transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(23,24,28,0.35)]">
       <div className="relative aspect-[4/4.2] overflow-hidden bg-a-sunk">
-        <Image src={p.photo} alt={p.sample ? '' : p.name} fill priority={priority}
-          sizes="(min-width: 1280px) 290px, (min-width: 768px) 33vw, 50vw"
-          className="object-cover transition duration-700 group-hover:scale-[1.04]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 transition duration-700 group-hover:scale-[1.04]">
+          <LearnerPhoto p={p} priority={priority} sizes="(min-width: 1280px) 290px, (min-width: 768px) 33vw, 50vw" initialsClass="text-6xl md:text-7xl" />
+        </div>
+        {p.photo && <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden="true" />}
         {p.sample && <SampleTag className="absolute right-3 top-3" />}
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-emerald-700 shadow-lg">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
@@ -24,15 +23,22 @@ export function PlacementCard({ p, priority = false }: { p: Placement; priority?
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="font-display text-xl text-a-ink">{p.name}</p>
-        <p className="mt-0.5 text-sm text-a-muted">{p.before}</p>
+        {p.before && <p className="mt-0.5 text-sm text-a-muted">{p.before}</p>}
         <div className="mt-4 flex items-start gap-2.5">
           <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-a-success-soft text-a-success" aria-hidden="true">
             <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>
           </span>
-          <p className="leading-snug">
-            <span className="block font-semibold text-a-ink">{p.role}</span>
-            <span className="block text-sm text-a-muted">{p.company}</span>
-          </p>
+          {p.role ? (
+            <p className="leading-snug">
+              <span className="block font-semibold text-a-ink">{p.role}</span>
+              {p.company && <span className="block text-sm text-a-muted">{p.company}</span>}
+            </p>
+          ) : (
+            <p className="leading-snug">
+              <span className="block font-semibold text-a-ink">Placed</span>
+              <span className="block text-sm text-a-muted">after training with us</span>
+            </p>
+          )}
         </div>
         {course && (
           <Link href={courseHref(course.id)} className="mt-auto pt-5 text-sm font-medium text-a-muted hover:text-a-brand transition-colors">
@@ -56,7 +62,7 @@ export default function PlacementWall({ placements, initial = 8 }: { placements:
 
   return (
     <div>
-      <div role="group" aria-label="Filter placed learners" className="no-scrollbar -mx-6 mb-8 flex gap-2 overflow-x-auto px-6">
+      {present.length > 0 && <div role="group" aria-label="Filter placed learners" className="no-scrollbar -mx-6 mb-8 flex gap-2 overflow-x-auto px-6">
         {(['all', ...present] as (Segment | 'all')[]).map((s) => {
           const active = segment === s
           const count = s === 'all' ? placements.length : placements.filter((p) => p.segment === s).length
@@ -69,9 +75,9 @@ export default function PlacementWall({ placements, initial = 8 }: { placements:
             </button>
           )
         })}
-      </div>
+      </div>}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+      <div className={`grid grid-cols-2 gap-3 sm:gap-5 ${shown.length % 5 === 0 ? 'md:grid-cols-3 lg:grid-cols-5' : 'md:grid-cols-3 xl:grid-cols-4'}`}>
         {shown.map((p, i) => <PlacementCard key={p.id} p={p} priority={i < 2} />)}
       </div>
 

@@ -61,7 +61,7 @@
 
 | Component | Data File | Purpose |
 |-----------|-----------|---------|
-| `Hero.tsx` | `hero.data.ts` | Hero section content, stats, CTAs |
+| `Hero.tsx` | `hero.data.ts` | Hero section content, CTAs |
 | `Services.tsx` | `services.data.ts` | Services list and descriptions |
 | `About.tsx` | `about.data.ts` | Company info, principles, achievements |
 | `Testimonials.tsx` | `testimonials.data.ts` | Client testimonials and stats |
@@ -81,7 +81,6 @@
   subheading: string,
   tagline: { main, sub },
   cta: { primary, secondary },
-  stats: [{ value, label }],
   images: { main, topRight, bottomRight },
   video: { src, type }
 }

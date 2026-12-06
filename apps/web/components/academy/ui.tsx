@@ -1,5 +1,7 @@
 // Small presentational pieces shared by the Academy pages. Server components.
 
+import Image from 'next/image'
+import { initials, type Placement } from '@/data/placements.data'
 import { levels, type Level } from '@/data/training.data'
 
 const levelTone: Record<Level, string> = {
@@ -74,5 +76,32 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         </details>
       ))}
     </div>
+  )
+}
+
+/** A learner's photo, or their initials on a soft tile when there is no photo yet. Fills its (relative) parent. */
+export function LearnerPhoto({ p, sizes, priority = false, initialsClass = 'text-5xl', small = false }: {
+  p: Placement
+  sizes: string
+  priority?: boolean
+  initialsClass?: string
+  /** Avatar-sized: solid tile and compact initials. */
+  small?: boolean
+}) {
+  if (p.photo) {
+    return <Image src={p.photo} alt={p.sample ? '' : p.name} fill priority={priority} sizes={sizes} className="object-cover" />
+  }
+  if (small) {
+    return (
+      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-a-brand-soft text-[11px] font-bold tracking-tight text-a-brand">
+        {initials(p.name)}
+      </span>
+    )
+  }
+  return (
+    <span aria-hidden="true"
+      className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br from-a-brand-soft via-a-card to-a-accent-soft font-display text-a-brand ${initialsClass}`}>
+      {initials(p.name)}
+    </span>
   )
 }

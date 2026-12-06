@@ -1,5 +1,5 @@
-// Academy light/dark theme. Light is the default; a choice made with the toggle is remembered.
-// The attribute only changes the a-* colour tokens (app/globals.css), so non-Academy pages look the same.
+// Light/dark theme for the light pages (Academy, Work). Light is the default; a choice made with the toggle is remembered.
+// The attribute only changes the a-* colour tokens (app/globals.css), so the dark deck pages look the same.
 
 export type Theme = 'light' | 'dark'
 

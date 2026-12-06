@@ -9,13 +9,13 @@ import AuthButton from '@/components/auth/AuthButton'
 import BrandLogo from '@/components/BrandLogo'
 import ThemeToggle from '@/components/academy/ThemeToggle'
 
-// The Services dropdown sits after this many nav links (Home, About).
+// The Services dropdown sits after this many nav links (About).
 const SERVICES_AFTER = navLinks.findIndex((l) => l.label === 'About') + 1
 
 // Mentorship (training and courses) has its own top-level "Academy" link, so the menu lists the other services.
 const menuServices = offerings.filter((o) => o.id !== 'mentorship')
 
-/** Colours per variant: "deck" is the dark site header; "academy" follows the Academy light/dark theme. */
+/** Colours per variant: "deck" is the dark site header; "light" follows the light/dark theme of the light pages (components/LightShell.tsx). */
 const styles = {
   deck: {
     bar: 'bg-primary-dark/95 backdrop-blur-sm border-b border-primary-light/20',
@@ -31,7 +31,7 @@ const styles = {
     mobilePanel: 'bg-primary/30',
     mobileAll: 'bg-primary hover:bg-primary-light text-secondary',
   },
-  academy: {
+  light: {
     bar: 'bg-a-paper/85 backdrop-blur-xl border-b border-a-line',
     link: 'text-a-ink/80 hover:text-a-ink',
     active: 'text-a-ink',
@@ -47,13 +47,17 @@ const styles = {
   },
 }
 
-const Header = ({ variant = 'deck' }: { variant?: 'deck' | 'academy' }) => {
+const Header = ({ variant = 'deck', cta = { label: 'Get Started', href: '/#contact' } }: {
+  variant?: 'deck' | 'light'
+  /** The button at the end of the nav. */
+  cta?: { label: string; href: string }
+}) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const pathname = usePathname()
   const s = styles[variant]
-  const academy = variant === 'academy'
+  const light = variant === 'light'
 
   const isActive = (href: string) => href !== '/' && !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
 
@@ -75,12 +79,12 @@ const Header = ({ variant = 'deck' }: { variant?: 'deck' | 'academy' }) => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" aria-label="uniAiverse home" className={`flex items-center ${academy ? 'text-a-ink' : ''}`}>
-            <BrandLogo size={48} tone={academy ? 'inherit' : 'dark'} />
+          <Link href="/" aria-label="uniAiverse home" className={`flex items-center ${light ? 'text-a-ink' : ''}`}>
+            <BrandLogo size={48} tone={light ? 'inherit' : 'dark'} />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap">
+          <div className="hidden xl:flex items-center gap-6 2xl:gap-8 whitespace-nowrap">
             {navLinks.map((link, i) => (
               <Link
                 key={link.href}
@@ -142,23 +146,23 @@ const Header = ({ variant = 'deck' }: { variant?: 'deck' | 'academy' }) => {
               )}
             </div>
 
-            {academy && <div className="order-4"><ThemeToggle /></div>}
+            {light && <div className="order-4"><ThemeToggle /></div>}
 
             <div className="order-4"><AuthButton tone={variant} /></div>
 
             <Link
-              href={academy ? '#enquire' : '/#contact'}
+              href={cta.href}
               className={`order-4 px-6 py-2 rounded-full font-semibold transition-all duration-300 ${s.cta}`}
             >
-              {academy ? 'Enquire' : 'Get Started'}
+              {cta.label}
             </Link>
           </div>
 
           {/* Mobile: theme switch + menu button */}
-          <div className="lg:hidden flex items-center gap-3">
-            {academy && <ThemeToggle />}
+          <div className="xl:hidden flex items-center gap-3">
+            {light && <ThemeToggle />}
             <button
-              className={`focus:outline-none ${academy ? 'text-a-ink' : 'text-secondary'}`}
+              className={`focus:outline-none ${light ? 'text-a-ink' : 'text-secondary'}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
@@ -184,7 +188,7 @@ const Header = ({ variant = 'deck' }: { variant?: 'deck' | 'academy' }) => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden mt-4 pb-4">
+          <div className="xl:hidden mt-4 pb-4">
             <div className="flex flex-col gap-4">
               {navLinks.map((link, i) => (
                 <Link
@@ -267,11 +271,11 @@ const Header = ({ variant = 'deck' }: { variant?: 'deck' | 'academy' }) => {
               <div className="order-4"><AuthButton tone={variant} mobile onNavigate={() => setIsMenuOpen(false)} /></div>
 
               <Link
-                href={academy ? '#enquire' : '/#contact'}
+                href={cta.href}
                 className={`order-4 px-6 py-2 rounded-full font-semibold transition-all duration-300 text-center ${s.cta}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {academy ? 'Enquire' : 'Get Started'}
+                {cta.label}
               </Link>
             </div>
           </div>

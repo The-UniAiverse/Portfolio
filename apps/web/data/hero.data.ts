@@ -24,23 +24,5 @@ export const heroData = {
             href: '#contact',
         },
     },
-    stats: [
-        {
-            value: '10–40%',
-            label: 'ROI Gains',
-        },
-        {
-            value: '30+',
-            label: 'Projects',
-        },
-        {
-            value: '10+',
-            label: 'Clients',
-        },
-        {
-            value: '24/7',
-            label: 'Support',
-        },
-    ],
 }
 

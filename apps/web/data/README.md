@@ -9,7 +9,7 @@ data/
 ├── about.data.ts          # About page content (purpose, principles, achievements)
 ├── contact.data.ts        # Contact page information and services list
 ├── footer.data.ts         # Footer links, services, company info
-├── hero.data.ts           # Hero section content, stats, and CTAs
+├── hero.data.ts           # Hero section content and CTAs
 ├── navigation.data.ts     # Header navigation links and service menu
 ├── services.data.ts       # Services list and page content
 ├── techstack.data.ts      # Technology categories and filters
