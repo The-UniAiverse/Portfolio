@@ -43,11 +43,11 @@ export interface Placement {
 }
 
 export const placements: Placement[] = [
-  { id: 'gayatri-mali', name: 'Gayatri Mali', packageLpa: 18 },
-  { id: 'joseph-matthew', name: 'Joseph Matthew', packageLpa: 16 },
-  { id: 'sahil-mulani', name: 'Sahil Mulani', packageLpa: 12 },
-  { id: 'nitin-bone', name: 'Nitin Bone', packageLpa: 11 },
-  { id: 'savitri-gaikwad', name: 'Savitri Gaikwad', packageLpa: 10 },
+  { id: 'joseph-matthew', name: 'Joseph Matthew', packageLpa: 12 },
+  { id: 'gayatri-mali', name: 'Gayatri Mali', packageLpa: 7.5 },
+  { id: 'savitri-gaikwad', name: 'Savitri Gaikwad', packageLpa: 5.5 },
+  { id: 'nitin-bone', name: 'Nitin Bone', packageLpa: 5 },
+  { id: 'sahil-mulani', name: 'Sahil Mulani', packageLpa: 3.5 },
 ]
 
 /** Placements that may be shown on this deployment. */
