@@ -18,14 +18,6 @@ export const tools: ToolInfo[] = [
     gradient: 'bg-gradient-to-br from-blue-900 via-indigo-800 to-purple-600',
   },
   {
-    slug: 'readiness-audit',
-    icon: '🔍',
-    title: 'AI Readiness Audit',
-    subtitle: 'Free Self-Assessment',
-    description: 'Score your organisation across strategy, data, technology, people, process and governance — and get a prioritised 90-day roadmap with a downloadable report.',
-    gradient: 'bg-gradient-to-br from-blue-900 via-indigo-800 to-purple-600',
-  },
-  {
     slug: 'roadmap',
     icon: '🗺️',
     title: 'AI Use-Case Roadmap Builder',

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import OfficeMap from '@/components/OfficeMap'
 import { contactServices, contactInfo as staticContactInfo, contactPageData } from '@/data/contact.data'
 
 interface ContactInfoItem {
@@ -332,6 +333,8 @@ const Contact = () => {
             </div>
           </div>
         </div>
+
+        <OfficeMap />
       </div>
     </section>
   )

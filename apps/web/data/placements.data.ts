@@ -10,6 +10,7 @@
 //      before    where they started, e.g. 'B.Tech CSE, 2024 graduate'
 //      segment   adds them to a filter tab (Freshers, Career switchers, ...)
 //      courseId  course id from data/training.data.ts; links the card to that course page
+//      program   name of the programme they enrolled in, when it is not a catalogue course
 //      quote     a sentence in their own words; shown in "In their words" on the Academy page
 //  - Headline numbers (learners placed, highest package, companies) are computed from this list,
 //    so they are always true for whatever is published.
@@ -38,16 +39,20 @@ export interface Placement {
   before?: string
   segment?: Segment
   courseId?: string
+  /** Programme they enrolled in, shown as "Enrolled in …" when there is no catalogue course (courseId). */
+  program?: string
   quote?: string
   sample?: boolean
 }
 
+const FULL_STACK_GENAI = 'Full Stack GenAI'
+
 export const placements: Placement[] = [
-  { id: 'joseph-matthew', name: 'Joseph Matthew', packageLpa: 12 },
-  { id: 'gayatri-mali', name: 'Gayatri Mali', packageLpa: 7.5 },
-  { id: 'savitri-gaikwad', name: 'Savitri Gaikwad', packageLpa: 5.5 },
-  { id: 'nitin-bone', name: 'Nitin Bone', packageLpa: 5 },
-  { id: 'sahil-mulani', name: 'Sahil Mulani', packageLpa: 3.5 },
+  { id: 'joseph-matthew', name: 'Joseph Matthew', program: FULL_STACK_GENAI, packageLpa: 12 },
+  { id: 'gayatri-mali', name: 'Gayatri Mali', program: FULL_STACK_GENAI, packageLpa: 7.5 },
+  { id: 'savitri-gaikwad', name: 'Savitri Gaikwad', program: FULL_STACK_GENAI, packageLpa: 5.5 },
+  { id: 'nitin-bone', name: 'Nitin Bone', program: FULL_STACK_GENAI, packageLpa: 5 },
+  { id: 'sahil-mulani', name: 'Sahil Mulani', program: FULL_STACK_GENAI, packageLpa: 3.5 },
 ]
 
 /** Placements that may be shown on this deployment. */

@@ -91,49 +91,9 @@ export interface Health {
 }
 export const getHealth = () => get<Health>('/api/health')
 
-// ─── Readiness audit ─────────────────────────────────────────────────────────
+// ─── Company size ────────────────────────────────────────────────────────────
 
 export type CompanySize = 'small' | 'medium' | 'large' | 'enterprise'
-
-export interface Questionnaire {
-  scale: Record<string, string>
-  maturity_bands: { min: number; max: number; level: string; summary: string }[]
-  dimensions: { id: string; title: string; weight: number; questions: { id: string; text: string }[] }[]
-}
-
-export interface Organisation {
-  name: string
-  industry: string
-  size: CompanySize
-  contact?: string | null
-  top_goal?: string | null
-}
-
-export interface AuditRequest {
-  organisation: Organisation
-  answers: Record<string, number>
-  mode: Mode
-}
-
-export interface AuditResult {
-  audit_id: string
-  organisation: Organisation
-  overall_score: number
-  maturity_level: string
-  maturity_summary: string
-  dimensions: { id: string; title: string; weight: number; score: number; answered: number; total: number; strengths: string[]; gaps: string[] }[]
-  recommendations: { priority: number; dimension: string; action: string; why: string; horizon: string; owner_hint: string }[]
-  roadmap: Record<string, string[]>
-  narrative: string
-  narrative_source: 'llm' | 'rules'
-  narrative_notice: string | null
-  report_markdown_url: string | null
-  report_pdf_url: string | null
-}
-
-export const getQuestionnaire = () => get<Questionnaire>('/api/readiness_audit/questionnaire')
-export const getAuditSample = () => get<{ organisation: Organisation; answers: Record<string, number> }>('/api/readiness_audit/sample')
-export const runAudit = (req: AuditRequest) => postAuthed<AuditResult>('/api/readiness_audit/run', req)
 
 // ─── Strategy roadmap ────────────────────────────────────────────────────────
 
@@ -229,36 +189,6 @@ export interface ROIResult {
 }
 
 export const calculateROI = (req: ROIRequest) => postAuthed<ROIResult>('/api/automation/roi', req)
-
-// ─── Pricing ─────────────────────────────────────────────────────────────────
-
-export interface Tier {
-  price_usd: number
-  duration: string
-  includes: string[]
-}
-
-export interface PricingData {
-  currency_note: string
-  size_multiplier: Record<CompanySize, number>
-  services: Record<string, { title: string; tiers: Record<string, Tier> }>
-}
-
-export interface Quote {
-  service: string
-  tier: string
-  company_size: CompanySize
-  base_price_usd: number
-  quoted_price_usd: number
-  includes: string[]
-  duration: string
-}
-
-export const getPricing = () => get<PricingData>('/api/pricing/tiers')
-export const getQuote = (service: string, tier: string, companySize: CompanySize) =>
-  get<Quote>(
-    `/api/pricing/quote?${new URLSearchParams({ service, tier, company_size: companySize })}`
-  )
 
 // ─── AI Job Finder (jobs via freehire.me, through apps/api) ──────────────────
 

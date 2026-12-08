@@ -70,7 +70,6 @@ export const offerings: Offering[] = [
     links: [
       { label: 'AI strategy & roadmap', href: '/services/ai-strategy' },
       { label: 'GenAI for business', href: '/services/genai-business' },
-      { label: 'Free AI readiness audit', href: '/tools/readiness-audit' },
     ],
     cta: { label: 'Book a consultation', href: '/services#contact' },
   },
