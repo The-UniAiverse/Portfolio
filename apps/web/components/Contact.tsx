@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import OfficeMap from '@/components/OfficeMap'
+import SocialIcon from '@/components/SocialIcon'
+import { socialLinks } from '@/data/social.data'
 import { contactServices, contactInfo as staticContactInfo, contactPageData } from '@/data/contact.data'
 
 interface ContactInfoItem {
@@ -319,14 +321,18 @@ const Contact = () => {
               <h3 className="text-2xl font-bold text-primary-dark mb-6">
                 Follow Us
               </h3>
-              <div className="flex space-x-4">
-                {contactPageData.socialLinks.map((social, index) => (
+              <div className="flex flex-wrap gap-3">
+                {socialLinks.map((social) => (
                   <a
-                    key={index}
+                    key={social.id}
                     href={social.href}
-                    className="w-12 h-12 bg-primary hover:bg-primary-light text-secondary rounded-full flex items-center justify-center font-bold transition-all duration-300 hover:shadow-lg hover:shadow-primary/50 hover:scale-110"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label={`uniAiverse on ${social.name}`}
+                    title={`${social.name} · ${social.handle}`}
+                    className={`w-12 h-12 bg-primary text-secondary rounded-full flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:text-white hover:shadow-lg ${social.hover}`}
                   >
-                    {social.icon}
+                    <SocialIcon id={social.id} />
                   </a>
                 ))}
               </div>

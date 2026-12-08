@@ -98,11 +98,5 @@ export const contactPageData = {
       description: 'From strategy to deployment and beyond',
     },
   ],
-  socialLinks: [
-    { name: 'Facebook', icon: 'FB', href: '#' },
-    { name: 'X', icon: 'X', href: '#' },
-    { name: 'Instagram', icon: 'IG', href: '#' },
-    { name: 'YouTube', icon: 'YT', href: '#' },
-  ],
 }
 

@@ -1,10 +1,4 @@
 
-export interface SocialLink {
-  name: string
-  href: string
-  icon: string
-}
-
 // Footer "Services" column: the three services (data/offerings.data.ts).
 export { offerings as footerServices } from './offerings.data'
 
@@ -15,13 +9,6 @@ export const footerCompany = [
   'Awards',
   'Testimonials',
   'Contact Us',
-]
-
-export const footerSocialLinks: SocialLink[] = [
-  { name: 'Facebook', href: '#', icon: "fb" },
-  { name: 'X', href: '#', icon: 'X' },
-  { name: 'Instagram', href: '#', icon: 'IG' },
-  { name: 'YouTube', href: '#', icon: 'YT' },
 ]
 
 export const footerAddress = {

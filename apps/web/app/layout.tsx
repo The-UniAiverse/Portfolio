@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 import OrbiBot from '@/components/OrbiBot'
 import { THEME_SCRIPT } from '@/components/academy/theme'
 import { office } from '@/data/contact.data'
+import { socialLinks } from '@/data/social.data'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
 // Google Analytics 4: set NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXXXXX) in Vercel to turn it on. Without it, no tag loads.
@@ -56,6 +57,7 @@ const businessJsonLd = {
     addressCountry: office.country,
   },
   hasMap: office.profileUrl,
+  sameAs: socialLinks.map((s) => s.href),
   areaServed: 'IN',
 }
 
