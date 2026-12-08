@@ -1,5 +1,7 @@
 import Link from 'next/link'
-import { footerServices, footerCompany, footerSocialLinks, footerAddress } from '@/data/footer.data'
+import SocialIcon from '@/components/SocialIcon'
+import { socialLinks } from '@/data/social.data'
+import { footerServices, footerCompany, footerAddress } from '@/data/footer.data'
 import BrandLogo from '@/components/BrandLogo'
 
 const Footer = () => {
@@ -62,16 +64,19 @@ const Footer = () => {
           {/* Social Links */}
           <div>
             <h3 className="text-lg font-bold mb-4 text-primary-light">Connect With Us</h3>
-            <div className="flex space-x-4">
-              {footerSocialLinks.map((social) => (
-                <Link
-                  key={social.name}
+            <div className="flex gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.id}
                   href={social.href}
-                  className="w-10 h-10 bg-primary hover:bg-primary-light text-secondary rounded-full flex items-center justify-center font-bold text-xs transition-all duration-300 hover:shadow-lg hover:shadow-primary-light/50"
-                  aria-label={social.name}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  aria-label={`uniAiverse on ${social.name}`}
+                  title={`${social.name} · ${social.handle}`}
+                  className={`w-10 h-10 bg-primary text-secondary rounded-full flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:text-white hover:shadow-lg ${social.hover}`}
                 >
-                  {social.icon}
-                </Link>
+                  <SocialIcon id={social.id} className="h-[18px] w-[18px]" />
+                </a>
               ))}
             </div>
             <div className="mt-6">

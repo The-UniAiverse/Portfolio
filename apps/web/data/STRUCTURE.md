@@ -151,7 +151,6 @@
     heading: { prefix, highlight },
     subheading,
     whyChooseUs: [{ title, description }],
-    socialLinks: [{ name, icon, href }]
   }
 }
 ```
@@ -169,7 +168,6 @@
 {
   footerServices: string[],
   footerCompany: string[],
-  footerSocialLinks: [{ name, href, icon }],
   footerAddress: { line1, line2, line3, line4, phone }
 }
 ```
