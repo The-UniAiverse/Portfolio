@@ -43,6 +43,36 @@ export const contactInfo: ContactInfo[] = [
   },
 ]
 
+// The office as listed on our verified Google Business Profile. Used by the map on the contact section
+// (components/OfficeMap.tsx) and the business details for search engines (app/layout.tsx).
+// Keep name and address exactly as they appear on the profile.
+export const office = {
+  name: 'uniAiverse',
+  street: 'F/N. 5, First Floor, F Building, Monika Garden View, Near Ropalas Company',
+  locality: 'Pimpri',
+  city: 'Pune',
+  region: 'Maharashtra',
+  postalCode: '411018',
+  country: 'IN',
+  phone: '+91 8956837601',
+  email: 'support@uniaiverse.ai',
+  /** Share link of the Google Business Profile. */
+  profileUrl: 'https://maps.app.goo.gl/a526EFLJVHh5DSFf9',
+  /** Google Place ID of the profile (starts with "ChIJ"). When set, Get Directions opens the exact listing. */
+  placeId: '',
+}
+
+/** What Google Maps searches for: the business name plus its address. */
+export const officeQuery = `${office.name}, ${office.street}, ${office.locality}, ${office.city} ${office.postalCode}`
+
+/** Free Google Maps embed: no API key, no billing. */
+export const officeEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(officeQuery)}&z=16&output=embed`
+
+/** Opens Google Maps with directions to the office from wherever the visitor is. */
+export const officeDirectionsUrl =
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(officeQuery)}` +
+  (office.placeId ? `&destination_place_id=${office.placeId}` : '')
+
 export const contactPageData = {
   heading: {
     prefix: 'Let\'s Start Your',

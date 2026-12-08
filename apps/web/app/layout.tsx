@@ -16,6 +16,10 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // './' resolves to each page's own path on uniaiverse.ai, so every page gets its canonical URL.
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_IN', url: './' },
   title: 'uniAiverse - AI Consulting & Development Services',
   description: 'uniAiverse builds AI products and full-stack applications, advises on AI projects, and trains teams and individuals through courses and mentorship.',
   keywords: 'AI engineering, AI product development, AI consultancy, Generative AI, Agentic AI, AI training, AI mentorship',
@@ -27,6 +31,33 @@ export const metadata: Metadata = {
 
 import OrbiBot from '@/components/OrbiBot'
 import { THEME_SCRIPT } from '@/components/academy/theme'
+import { office } from '@/data/contact.data'
+import { SITE_NAME, SITE_URL } from '@/lib/site'
+
+// Google Analytics 4: set NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXXXXX) in Vercel to turn it on. Without it, no tag loads.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
+
+// Business details for search engines (name, address, phone, map), matching the Google Business Profile.
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/apple-icon.png`,
+  image: `${SITE_URL}/apple-icon.png`,
+  email: office.email,
+  telephone: office.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: office.street,
+    addressLocality: office.locality,
+    addressRegion: office.region,
+    postalCode: office.postalCode,
+    addressCountry: office.country,
+  },
+  hasMap: office.profileUrl,
+  areaServed: 'IN',
+}
 
 export default function RootLayout({
   children,
@@ -41,8 +72,20 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, '\\u003c') }}
+        />
         {children}
         <OrbiBot />
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
         {/* Tawk.to chat widget - Commented out as HubSpot chat is being used */}
         {/* <Script
           id="tawk-to-init"

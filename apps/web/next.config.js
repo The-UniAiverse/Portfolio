@@ -4,6 +4,13 @@ const nextConfig = {
   // Retired service pages: send old links and search results to the Engineering service.
   async redirects() {
     return [
+      // One primary domain: www.uniaiverse.ai → uniaiverse.ai, same path and query, 301 (lib/site.ts).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.uniaiverse.ai' }],
+        destination: 'https://uniaiverse.ai/:path*',
+        statusCode: 301,
+      },
       ...['data-science', 'data-analytics', 'computer-vision', 'nlp'].map((slug) => ({
         source: `/services/${slug}`,
         destination: '/services#engineering',
