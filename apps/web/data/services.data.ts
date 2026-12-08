@@ -135,13 +135,6 @@ export const advancedServices: Service[] = [
 // Productized Packages
 export const productizedPackages: Service[] = [
     {
-        title: 'AI Readiness Audit',
-        description: 'Perfect for businesses unsure where to start.',
-        icon: '🔬',
-        duration: '7-Day Sprint',
-        deliverables: 'AI opportunity map, System & process review, Quick wins, Final report + roadmap'
-    },
-    {
         title: 'AI in a Week',
         description: 'Implementation Package - What we deliver in 7 days.',
         icon: '⚡',
@@ -293,15 +286,6 @@ export const serviceShowcase: ShowcaseService[] = [
         blurb: 'Turn AI from a buzzword into a clear, actionable plan for your business.',
         points: ['AI maturity & high-value use cases', 'Feasibility and investment case', 'Adoption roadmap'],
         gradient: 'from-slate-900 via-blue-900 to-blue-600',
-    },
-    {
-        service: 'consultancy',
-        title: 'AI Readiness Audit',
-        icon: '🔬',
-        href: '/tools/readiness-audit',
-        blurb: 'Score your organisation across strategy, data, technology, people, process and governance.',
-        points: ['Free self-assessment', 'Prioritised 90-day roadmap', 'Downloadable report'],
-        gradient: 'from-indigo-950 via-blue-900 to-sky-600',
     },
     {
         service: 'mentorship',

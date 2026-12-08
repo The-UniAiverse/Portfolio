@@ -24,7 +24,7 @@ export function PlacementCard({ p, priority = false }: { p: Placement; priority?
       <div className="flex flex-1 flex-col p-5">
         <p className="font-display text-xl text-a-ink">{p.name}</p>
         {p.before && <p className="mt-0.5 text-sm text-a-muted">{p.before}</p>}
-        <div className="mt-4 flex items-start gap-2.5">
+        <div className="mt-4 mb-5 flex items-start gap-2.5">
           <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-a-success-soft text-a-success" aria-hidden="true">
             <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>
           </span>
@@ -36,15 +36,22 @@ export function PlacementCard({ p, priority = false }: { p: Placement; priority?
           ) : (
             <p className="leading-snug">
               <span className="block font-semibold text-a-ink">Placed</span>
-              <span className="block text-sm text-a-muted">after training with us</span>
+              {!p.program && <span className="block text-sm text-a-muted">after training with us</span>}
             </p>
           )}
         </div>
-        {course && (
+        {course ? (
           <Link href={courseHref(course.id)} className="mt-auto pt-5 text-sm font-medium text-a-muted hover:text-a-brand transition-colors">
-            Trained in <span className="font-semibold text-a-ink group-hover:text-a-brand underline decoration-a-line underline-offset-4">{course.title}</span>
+            Enrolled in <span className="font-semibold text-a-ink group-hover:text-a-brand underline decoration-a-line underline-offset-4">{course.title}</span>
           </Link>
-        )}
+        ) : p.program ? (
+          <p className="mt-auto flex items-center gap-2 border-t border-a-line pt-4 text-sm text-a-muted">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-a-brand-soft text-a-brand" aria-hidden="true">
+              <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 7.5L10 4l8 3.5-8 3.5-8-3.5z" /><path d="M5.5 9v3.5c0 1 2 2.5 4.5 2.5s4.5-1.5 4.5-2.5V9" /></svg>
+            </span>
+            <span>Enrolled in <span className="font-semibold text-a-ink">{p.program}</span></span>
+          </p>
+        ) : null}
       </div>
     </article>
   )

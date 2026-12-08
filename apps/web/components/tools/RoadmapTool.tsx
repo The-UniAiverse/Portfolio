@@ -76,7 +76,7 @@ export default function RoadmapTool() {
             <div>
               <label htmlFor="rm-score" className={labelClass}>Readiness score (optional, 0–100)</label>
               <input id="rm-score" type="number" min={0} max={100} step="0.1" className={inputClass} value={readiness}
-                onChange={(e) => setReadiness(e.target.value)} placeholder="From the AI Readiness Audit" />
+                onChange={(e) => setReadiness(e.target.value)} placeholder="If you have one" />
             </div>
           </div>
         </Card>

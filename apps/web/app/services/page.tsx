@@ -102,10 +102,9 @@ export default function ServicesPage() {
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
               <h2 className="text-3xl font-bold text-white mb-2">Not sure which one you need?</h2>
-              <p className="text-white/60 text-lg">Take the free AI readiness audit, or tell us about your project and we will point you the right way.</p>
+              <p className="text-white/60 text-lg">Tell us about your project and we will point you the right way.</p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <Link href="/tools/readiness-audit" className="rounded-full border border-white/25 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors">Free readiness audit</Link>
               <a href="#contact" className="rounded-full bg-amber-300 px-6 py-3 font-bold text-slate-900 hover:bg-amber-200 transition-colors">Talk to us →</a>
             </div>
           </div>

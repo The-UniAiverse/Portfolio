@@ -5,7 +5,7 @@ import { tools } from '@/data/tools.data'
 
 export const metadata: Metadata = {
   title: 'AI Tools | uniAiverse',
-  description: 'Free AI tools: readiness audit, use-case roadmap builder, AI risk classifier and automation ROI calculator.',
+  description: 'Free AI tools: job finder, use-case roadmap builder, AI risk classifier and automation ROI calculator.',
 }
 
 export default function ToolsPage() {
@@ -14,7 +14,7 @@ export default function ToolsPage() {
       icon="🧰"
       subtitle="Free AI Tools"
       title="Plan Your AI Journey"
-      description="Assess readiness, prioritise use cases, check risk and size the savings — the same tools our consultants use, free to try."
+      description="Prioritise use cases, check risk and size the savings — the same tools our consultants use, free to try."
       gradient="bg-deck"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

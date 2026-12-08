@@ -9,6 +9,9 @@ const nextConfig = {
         destination: '/services#engineering',
         permanent: true,
       })),
+      // Retired pages.
+      { source: '/pricing', destination: '/#contact', permanent: true },
+      { source: '/tools/readiness-audit', destination: '/tools', permanent: true },
       // Training moved to the Academy (old catalogue and course URLs).
       { source: '/services/training', destination: '/academy', permanent: true },
       { source: '/services/training/:slug', destination: '/academy/:slug', permanent: true },
