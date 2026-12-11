@@ -3,19 +3,8 @@ import BlogHero from '@/components/BlogHero'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
-import pool from '@/lib/db'
-
-interface BlogPost {
-  id: number
-  title: string
-  slug: string
-  excerpt: string
-  category: string
-  read_time: string
-  date: string
-  tags: string[] | string
-  status: string
-}
+import type { Metadata } from 'next'
+import { getPublishedPosts } from '@/lib/blog'
 
 const categoryImages: Record<string, string> = {
   'AI Trends': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop',
@@ -35,19 +24,21 @@ function parseTags(tags: string[] | string): string[] {
   try { return JSON.parse(tags) } catch { return [] }
 }
 
-async function getBlogPosts(): Promise<BlogPost[]> {
-  try {
-    const [rows] = await pool.execute(
-      "SELECT * FROM blog_posts WHERE status = 'published' ORDER BY date DESC, created_at DESC"
-    )
-    return rows as BlogPost[]
-  } catch {
-    return []
+// Re-read the database every 5 minutes, so posts published from the admin appear without a redeploy.
+export const revalidate = 300
+
+export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getPublishedPosts()
+  return {
+    title: 'Blog | uniAiverse',
+    description: 'AI trends, engineering notes and case studies from the uniAiverse team.',
+    // An empty blog looks like a missing page to Google ("soft 404"): keep it out of search until the first post.
+    ...(posts.length ? {} : { robots: { index: false, follow: true } }),
   }
 }
 
 const BlogPage = async () => {
-  const blogPosts = await getBlogPosts()
+  const blogPosts = await getPublishedPosts()
 
   return (
     <div className="min-h-screen flex flex-col">

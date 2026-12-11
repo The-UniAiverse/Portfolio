@@ -10,6 +10,7 @@ import BrandLogo from '@/components/BrandLogo'
 export const metadata: Metadata = {
   title: 'Sign in | uniAiverse',
   description: 'Sign in to use the uniAiverse AI tools.',
+  robots: { index: false, follow: true },
 }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
