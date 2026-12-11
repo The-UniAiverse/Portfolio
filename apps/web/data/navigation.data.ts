@@ -9,6 +9,7 @@ export const navLinks: NavLink[] = [
   { href: '/#about', label: 'About' },
   { href: '/academy', label: 'Academy' },
   { href: '/work', label: 'Work' },
+  { href: '/demos', label: 'Demos' },
   { href: '/tools', label: 'AI Tools' },
   { href: '/blog', label: 'Blog' },
   { href: '/#contact', label: 'Contact' },
