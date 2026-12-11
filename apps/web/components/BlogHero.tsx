@@ -52,21 +52,6 @@ const BlogHero = () => {
             that are shaping the future of technology and business.
           </p>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 pt-8 max-w-2xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-secondary/20 hover:scale-105 transition-transform duration-300">
-              <p className="text-3xl md:text-4xl font-bold text-secondary">50+</p>
-              <p className="text-sm text-secondary/80">Articles</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-secondary/20 hover:scale-105 transition-transform duration-300">
-              <p className="text-3xl md:text-4xl font-bold text-secondary">10K+</p>
-              <p className="text-sm text-secondary/80">Readers</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-secondary/20 hover:scale-105 transition-transform duration-300">
-              <p className="text-3xl md:text-4xl font-bold text-secondary">Weekly</p>
-              <p className="text-sm text-secondary/80">Updates</p>
-            </div>
-          </div>
         </div>
       </div>
 

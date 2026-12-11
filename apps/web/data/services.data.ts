@@ -226,6 +226,15 @@ export interface ShowcaseService {
 export const serviceShowcase: ShowcaseService[] = [
     {
         service: 'engineering',
+        title: 'Offline AI',
+        icon: '🔌',
+        href: '/services/offline-ai',
+        blurb: 'AI that runs entirely on your own hardware, with no internet and no data leaving your premises.',
+        points: ['Private LLM assistants', 'Offline document Q&A', 'Air-gapped & on-device'],
+        gradient: 'from-slate-950 via-emerald-900 to-teal-600',
+    },
+    {
+        service: 'engineering',
         title: 'AI Automation & Workflows',
         icon: '⚙️',
         href: '/services/ai-automation',

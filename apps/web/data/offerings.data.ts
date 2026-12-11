@@ -33,12 +33,14 @@ export const offerings: Offering[] = [
     includes: [
       'AI products and full-stack web applications',
       'Generative AI and agentic systems',
+      'Offline AI on your own hardware: no internet, no data leaving',
       'RAG knowledge assistants and chatbots',
       'LLM integrations and workflow automation',
       'Deployment, monitoring and MLOps',
     ],
     forWho: 'Startups and teams that need a product shipped, not a slide deck.',
     links: [
+      { label: 'Offline AI', href: '/services/offline-ai' },
       { label: 'Generative AI', href: '/services/generative-ai' },
       { label: 'Agentic AI', href: '/services/agentic-ai' },
       { label: 'RAG systems', href: '/services/rag-systems' },
