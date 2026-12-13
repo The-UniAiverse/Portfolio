@@ -18,7 +18,7 @@ interface Message {
 const GREETING: Message = {
   id: 'hello',
   role: 'model',
-  text: "Hi, I'm Orbi! Ask me about our AI services, Offline AI, Academy courses or demos. Hinglish bhi chalega 🙂",
+  text: "Hi, I'm Orbi! Ask me about our AI services, Offline AI, Academy courses or demos. You can ask in English, Hindi or Hinglish.",
 }
 
 const STARTERS = ['Which course suits me?', 'What is Offline AI?', 'Can you build an AI product for us?', 'How do I contact you?']
