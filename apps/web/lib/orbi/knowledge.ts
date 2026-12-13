@@ -9,7 +9,7 @@ import { servicePages } from '@/data/service-pages.data'
 import { offlineAI } from '@/data/offline-ai.data'
 import { videoSeries, playlistUrl, CHANNEL_URL } from '@/data/demos.data'
 import { placements } from '@/data/placements.data'
-import { featured, projects } from '@/data/work.data'
+import { allWork } from '@/data/work.data'
 import { tools } from '@/data/tools.data'
 import { contactInfo, office, officeDirectionsUrl } from '@/data/contact.data'
 import { socialLinks } from '@/data/social.data'
@@ -42,7 +42,7 @@ function placementSummary(): string {
 function services(): string {
   const main = offerings.map(
     (o) =>
-      `### ${o.title}: ${o.tagline}\n${o.summary}\nIncludes:\n${lines(o.includes)}\nFor: ${o.forWho}\nPages: ${o.links
+      `### ${o.title}: ${o.tagline}\n${o.summary}\nIncludes:\n${lines(o.includes)}\nFor: ${o.forWho}\nOverview: /services#${o.id}\nPages: ${o.links
         .map((l) => `${l.label} → ${l.href}`)
         .join('; ')}`,
   )
@@ -73,8 +73,11 @@ function demos(): string {
 }
 
 function work(): string {
-  return lines([featured, ...projects].map((p) => `${p.client} (${p.sector}${p.place ? `, ${p.place}` : ''}): ${p.title}`)) +
-    '\nCase studies: /work'
+  const items = allWork.map((p) => {
+    const results = p.results?.length ? ` Results: ${p.results.map((r) => `${r.value} ${r.label}`).join(', ')}.` : ''
+    return `${p.client} (${p.sector}${p.place ? `, ${p.place}` : ''}): ${p.title}. ${p.summary}${results}`
+  })
+  return lines(items) + '\nAll case studies: /work'
 }
 
 function contact(): string {
