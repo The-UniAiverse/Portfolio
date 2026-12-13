@@ -19,10 +19,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // './' resolves to each page's own path on uniaiverse.ai, so every page gets its canonical URL.
   alternates: { canonical: './' },
+  // Fallback for pages without their own. The homepage sets the same in app/page.tsx (what Google shows for the brand).
+  title: 'uniAiverse: AI Mentorship & GenAI Courses in Pune',
+  description:
+    'Become an AI engineer with uniAiverse: a 12-week Generative & Agentic AI mentorship cohort and hands-on AI courses, taught by engineers who build AI products. Onsite in Pune or online.',
   openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_IN', url: './' },
-  title: 'uniAiverse - AI Consulting & Development Services',
-  description: 'uniAiverse builds AI products and full-stack applications, advises on AI projects, and trains teams and individuals through courses and mentorship.',
-  keywords: 'AI engineering, AI product development, AI consultancy, Generative AI, Agentic AI, AI training, AI mentorship',
+  keywords: 'AI mentorship, AI course Pune, Generative AI course, Agentic AI course, GenAI mentorship cohort, AI training, AI engineering, Offline AI',
   icons: {
     icon: '/icon.svg',
     apple: '/apple-icon.png',
