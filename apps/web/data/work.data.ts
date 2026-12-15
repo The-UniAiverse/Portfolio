@@ -1,7 +1,5 @@
-// Projects shown on /work. Keep every line to what was actually delivered, and every result to what the
-// client has seen and agreed to show.
+// Projects shown on /work. Keep every line to what was actually delivered and is visible on the live product.
 // Screenshots live in public/work/ (desktop 1440×900, mobile 390×844 @2x); re-capture them when a site changes.
-// Projects without a public site use an illustration instead (`visual`, drawn in app/work/page.tsx).
 
 export interface Project {
   id: string
@@ -13,89 +11,22 @@ export interface Project {
   summary: string
   built: string[]
   tags: string[]
-  /** Measured outcomes, shown as large numbers. */
-  results?: { value: string; label: string }[]
-  /** Public site of the client; adds a "Visit" button. */
   url?: string
-  /** Pages on our own site to go deeper. */
-  links?: { label: string; href: string }[]
-  /** A smaller, related piece of work for the same client. */
-  alsoBuilt?: { label: string; url: string }
   shots?: { desktop: string; mobile: string }
-  /** Illustration used when there is no site to screenshot. */
-  visual?: 'guideme' | 'enquiry-pipeline' | 'order-agents' | 'museum-pass'
-  /** Background tint behind the screenshots or illustration. */
+  /** Background tint behind the screenshots. */
   tint: string
+  /** AI work delivered for the same client, shown under the website case study. */
+  ai?: AiWork
 }
 
-// ── AI work ────────────────────────────────────────────────────────────────
-
-/** Our own Offline AI product. */
-export const guideMe: Project = {
-  id: 'guideme',
-  client: 'uniAiverse · our product',
-  sector: 'Offline AI',
-  title: 'GuideMe: private AI for every document, in every Indian language',
-  summary:
-    'Our offline AI platform, now at version 6.1. It runs in the browser on your own computer (macOS, Windows or Linux). Add your files, then ask questions, analyse data and run multi-step tasks. The cloud stays locked unless you deliberately open it.',
-  built: [
-    'Reads Word, PDF, PowerPoint, Excel, CSV, JSON, Parquet, Markdown, images, audio and video',
-    'Answers questions, analyses data and runs multi-step tasks',
-    'Every answer shows its sources, scores and steps',
-    'Runs on your own computer, with the cloud locked by default',
-  ],
-  tags: ['Offline AI', 'Our product', 'Private by design'],
-  links: [
-    { label: 'Explore Offline AI', href: '/services/offline-ai' },
-    { label: 'Watch the demos', href: '/demos' },
-  ],
-  visual: 'guideme',
-  tint: 'from-[#0f1b2e] to-[#070c16]',
+export interface AiWork {
+  kind: string
+  title: string
+  summary: string
+  built: string[]
+  /** Measured outcomes the client has agreed to show. */
+  results: { value: string; label: string }[]
 }
-
-export const aiProjects: Project[] = [
-  {
-    id: 'future-spaces',
-    client: 'Future Spaces Realty',
-    sector: 'Real estate',
-    place: 'Pune',
-    title: 'An automation pipeline that raises and resolves every enquiry',
-    summary:
-      'A forward-deployed engineering project: our engineers worked with the Future Spaces team to automate how their agents and customers raise and resolve enquiries, replacing the manual back-and-forth.',
-    built: [
-      'One pipeline for agents and customers to raise enquiries',
-      'Enquiries resolved through automation, not manual follow-up',
-      'Running across every platform the team works on',
-    ],
-    results: [
-      { value: '70%', label: 'lower manual cost' },
-      { value: '35%', label: 'time saved on every platform' },
-    ],
-    tags: ['Forward-deployed engineering', 'Automation pipeline', 'Real estate'],
-    visual: 'enquiry-pipeline',
-    tint: 'from-[#efe6d6] to-[#f8f3ea]',
-  },
-  {
-    id: 'solh',
-    client: 'SOLH',
-    sector: 'Food & beverage',
-    title: 'AI agents that track orders and keep the supply chain moving',
-    summary:
-      'AI agents for SOLH, the cold coffee and milkshake brand: they track orders and coordinate with SOLH’s clients, so the supply chain runs smoothly without the team chasing every update.',
-    built: [
-      'Agents that track every order',
-      'Agents that coordinate with clients on their orders',
-      'A smoother supply chain from order to delivery',
-    ],
-    results: [{ value: '32%', label: 'profit growth in the first quarter' }],
-    tags: ['AI agents', 'Supply chain', 'D2C'],
-    alsoBuilt: { label: 'We also built their brand website', url: 'https://www.solhfagito.com/' },
-    visual: 'order-agents',
-    tint: 'from-[#3a2516] to-[#1c120b]',
-  },
-]
-
-// ── Platforms ──────────────────────────────────────────────────────────────
 
 export const featured: Project = {
   id: 'indian-army',
@@ -106,11 +37,59 @@ export const featured: Project = {
     'An online booking platform for the Indian Army’s artillery museum, so visitors can book their visit ahead and the museum manages its bookings in one place.',
   built: ['Online visit booking for the public', 'Bookings managed in one place by the museum'],
   tags: ['Booking platform', 'Government & defence', 'Web platform'],
-  visual: 'museum-pass',
   tint: 'from-[#1f2a1d] to-[#0f140e]',
 }
 
+// Order on the page: SOLH and Future Spaces first (they also have AI work), then the rest.
 export const projects: Project[] = [
+  {
+    id: 'solh',
+    client: 'SOLH',
+    sector: 'Food & beverage',
+    title: 'A brand website for a cold coffee and milkshake brand',
+    summary:
+      'An immersive brand site for SOLH’s cold coffees and milkshakes: pick a world, and the whole page changes with it.',
+    built: [
+      'Story-led brand website',
+      'A product world for each range and flavour',
+      'Designed for phones first',
+    ],
+    tags: ['Brand website', 'D2C', 'Motion'],
+    url: 'https://www.solhfagito.com/',
+    shots: { desktop: '/work/solhfagito-desktop.jpg', mobile: '/work/solhfagito-mobile.jpg' },
+    tint: 'from-[#3a2516] to-[#1c120b]',
+    ai: {
+      kind: 'AI agents',
+      title: 'AI agents that track orders and coordinate with clients',
+      summary: 'Agents that track every order and keep SOLH’s clients updated, so the supply chain runs smoothly without the team chasing each update.',
+      built: ['Order tracking agent', 'Client coordination agent', 'Smoother supply chain'],
+      results: [{ value: '32%', label: 'profit growth in the first quarter' }],
+    },
+  },
+  {
+    id: 'future-spaces',
+    client: 'Future Spaces Realty',
+    sector: 'Real estate',
+    place: 'Pune',
+    title: 'A website for a real-estate advisory',
+    summary:
+      'The website for a Pune real-estate advisory: who they are, the projects they represent, and a direct line for buyers to get in touch.',
+    built: ['Company and services website', 'Project showcase', 'Buyer enquiries'],
+    tags: ['Website', 'Real estate', 'Lead generation'],
+    url: 'https://futurespacesrealty.com',
+    shots: { desktop: '/work/futurespaces-desktop.jpg', mobile: '/work/futurespaces-mobile.jpg' },
+    tint: 'from-[#efe6d6] to-[#f8f3ea]',
+    ai: {
+      kind: 'Forward-deployed engineering',
+      title: 'An automation pipeline for enquiries',
+      summary: 'Our engineers worked with the Future Spaces team to automate how their agents and customers raise and resolve enquiries, replacing manual follow-up.',
+      built: ['One pipeline for agents and customers', 'Enquiries raised and resolved automatically', 'Running on every platform they use'],
+      results: [
+        { value: '70%', label: 'lower manual cost' },
+        { value: '35%', label: 'time saved on every platform' },
+      ],
+    },
+  },
   {
     id: 'vivekanand',
     client: 'Swami Vivekanand Group of Institutions',
@@ -149,10 +128,36 @@ export const projects: Project[] = [
   },
 ]
 
-/** Every project, AI work first. */
-export const allWork: Project[] = [guideMe, ...aiProjects, featured, ...projects]
+export const sectors = [featured, ...projects].map((p) => p.sector)
 
-export const sectors = [...new Set(allWork.map((p) => p.sector))]
+/** Results from AI work, for the band under the hero. */
+export const results = projects.flatMap((p) => (p.ai?.results ?? []).map((r) => ({ ...r, client: p.client })))
 
-/** Headline results across client projects, for the hero. */
-export const headlineResults = aiProjects.flatMap((p) => (p.results ?? []).map((r) => ({ ...r, client: p.client })))
+/** Our own Offline AI product. */
+export const guideMe = {
+  name: 'GuideMe',
+  version: '6.1',
+  title: 'Private AI for every document, in every Indian language',
+  summary:
+    'A private AI platform in your browser. Add your files, ask questions, analyse data and run multi-step tasks. Everything runs on your own computer (macOS, Windows or Linux), and the cloud stays locked unless you deliberately open it.',
+  features: [
+    { title: 'Every file type', text: 'Word, PDF, PowerPoint, Excel, CSV, JSON, Parquet, Markdown, images, audio and video.' },
+    { title: 'Ask, analyse, act', text: 'Questions, data analysis and multi-step tasks in one place.' },
+    { title: 'Answers you can check', text: 'Every answer shows its sources, scores and steps.' },
+    { title: 'Stays on your computer', text: 'Runs locally; the cloud is locked unless you open it.' },
+  ],
+  links: [
+    { label: 'Explore Offline AI', href: '/services/offline-ai' },
+    { label: 'Watch the demo', href: '/demos' },
+  ],
+}
+
+/** Industries we have delivered for, with what we built there. Numbered on the page, in the same order as the projects. */
+export const industries = [
+  { name: 'Defence', text: 'Online visit booking for the Indian Army’s artillery museum.', client: 'Indian Army' },
+  { name: 'Food & beverage', text: 'A story-led D2C brand site, and AI agents that track orders and coordinate with clients.', client: 'SOLH' },
+  { name: 'Real estate', text: 'A company website, and an automation pipeline that raises and resolves enquiries.', client: 'Future Spaces Realty' },
+  { name: 'Education', text: 'College websites, a full ERP, admissions and placements for a group of institutions.', client: 'Swami Vivekanand Group' },
+  { name: 'Healthcare', text: 'Consultation booking and treatment pages built to be found by local patients.', client: 'Truderm Clinics' },
+  { name: 'Private & offline AI', text: 'GuideMe, our own platform, for teams whose data cannot leave the building.', client: 'Our product' },
+]
