@@ -10,12 +10,11 @@ import PlacementWall from '@/components/academy/PlacementWall'
 import { Check, Eyebrow, Faq, LearnerPhoto, LevelPill, SampleTag, SectionTitle } from '@/components/academy/ui'
 
 export const metadata: Metadata = {
-  title: 'Academy: AI courses and mentorship | uniAiverse',
+  title: 'Academy: AI & software engineering courses | uniAiverse',
   description:
-    'Hands-on AI courses and a 12-week Generative & Agentic AI mentorship cohort. 25 courses in 10 tracks for individuals and teams, onsite in Pune or virtual, with verified certificates.',
+    `Hands-on AI and software engineering courses, and a 12-week Generative & Agentic AI mentorship cohort. ${allCourses.length} courses in ${tracks.length} tracks for individuals and teams, onsite in Pune or virtual, with verified certificates.`,
 }
 
-const corporateCount = allCourses.filter((c) => !c.track.individual).length
 
 function AvatarStack({ people }: { people: Placement[] }) {
   return (
@@ -127,7 +126,7 @@ export default function AcademyPage() {
 
               <dl className="mt-10 grid max-w-xl grid-cols-2 gap-y-6 border-t border-a-line pt-8 sm:grid-cols-4">
                 {[
-                  [String(corporateCount), 'courses'],
+                  [String(allCourses.length), 'courses'],
                   [String(tracks.length), 'tracks'],
                   ['L1–L4', 'levels'],
                   ['12 wk', 'mentorship cohort'],
