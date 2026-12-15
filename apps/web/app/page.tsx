@@ -10,10 +10,10 @@ import Contact from '@/components/Contact'
 import { visibleLearnerStories } from '@/data/learner-stories.data'
 import Footer from '@/components/Footer'
 
-// What Google shows for the brand search. Lead with mentorship, our main offer.
-const HOME_TITLE = 'uniAiverse: AI Mentorship & GenAI Courses in Pune'
+// What Google shows for the brand search. Order: Consultancy, Academy, Engineering.
+const HOME_TITLE = 'uniAiverse: AI Consultancy, Academy & Engineering'
 const HOME_DESCRIPTION =
-  'Become an AI engineer with uniAiverse: a 12-week Generative & Agentic AI mentorship cohort and hands-on AI courses, taught by engineers who build AI products. Onsite in Pune or online.'
+  'AI consultancy to plan your AI projects, the uniAiverse Academy with hands-on courses and a 12-week GenAI mentorship cohort, and engineering that builds your AI products.'
 
 export const metadata: Metadata = {
   title: HOME_TITLE,

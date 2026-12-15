@@ -9,7 +9,7 @@ import { servicePages } from '@/data/service-pages.data'
 import { offlineAI } from '@/data/offline-ai.data'
 import { videoSeries, playlistUrl, CHANNEL_URL } from '@/data/demos.data'
 import { placements } from '@/data/placements.data'
-import { allWork } from '@/data/work.data'
+import { featured, guideMe, projects } from '@/data/work.data'
 import { tools } from '@/data/tools.data'
 import { contactInfo, office, officeDirectionsUrl } from '@/data/contact.data'
 import { socialLinks } from '@/data/social.data'
@@ -23,7 +23,7 @@ function courses(): string {
     const list = t.courses.map(
       (c) => `  - ${c.title}${c.detail ? ` (${c.detail})` : ''}, ${levels[c.level].short}, ${c.duration} → ${courseHref(c.id)}`,
     )
-    return `- ${t.icon} ${t.label}, for ${t.audience}${t.individual ? ' (for individuals, not companies)' : ''}\n${list.join('\n')}`
+    return `- ${t.icon} ${t.label}, for ${t.audience}${t.individual ? ' (for individuals, not companies)' : ''}${t.promise ? `. ${t.promise}` : ''}\n${list.join('\n')}`
   })
   return `Levels:\n${lines(levelKey)}\n\nTracks and courses (title, level, duration → page):\n${byTrack.join('\n')}`
 }
@@ -73,11 +73,14 @@ function demos(): string {
 }
 
 function work(): string {
-  const items = allWork.map((p) => {
-    const results = p.results?.length ? ` Results: ${p.results.map((r) => `${r.value} ${r.label}`).join(', ')}.` : ''
-    return `${p.client} (${p.sector}${p.place ? `, ${p.place}` : ''}): ${p.title}. ${p.summary}${results}`
+  const items = [featured, ...projects].map((p) => {
+    const base = `${p.client} (${p.sector}${p.place ? `, ${p.place}` : ''}): ${p.title}`
+    if (!p.ai) return base
+    const res = p.ai.results.map((r) => `${r.value} ${r.label}`).join(', ')
+    return `${base}. Also: ${p.ai.title} (${p.ai.kind}). ${p.ai.summary} Results: ${res}.`
   })
-  return lines(items) + '\nAll case studies: /work'
+  items.push(`Our own product, ${guideMe.name} ${guideMe.version}: ${guideMe.title}. ${guideMe.summary}`)
+  return lines(items) + '\nCase studies: /work'
 }
 
 function contact(): string {
@@ -94,7 +97,7 @@ function contact(): string {
 /** The full knowledge pack, as plain text for the system prompt. Built once per server instance. */
 export const ORBI_KNOWLEDGE = `
 ## About uniAiverse
-uniAiverse is an AI company in Pune, India. Three services: Engineering (we build AI products and apps), Consultancy (we advise on AI projects) and Mentorship (we train teams and mentor individuals through the uniAiverse Academy). Website: https://uniaiverse.ai
+uniAiverse is an AI company in Pune, India. Three services, in this order: Consultancy (we advise on AI projects), Academy (we train teams and mentor individuals through courses and a 12-week cohort) and Engineering (we build AI products and apps). Website: https://uniaiverse.ai
 
 ## Services
 ${services()}
