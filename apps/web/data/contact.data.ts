@@ -7,9 +7,9 @@ export interface ContactInfo {
 
 // Topics in the contact form. "Training" topics are routed to the training inbox (lib/contact-mail.ts).
 export const contactServices = [
-  'Engineering: build an AI product or app',
   'Consultancy: advice on an AI project',
-  'Mentorship: training and courses',
+  'Academy: training and courses',
+  'Engineering: build an AI product or app',
   'General Inquiry',
 ]
 

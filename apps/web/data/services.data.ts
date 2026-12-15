@@ -25,7 +25,7 @@ export interface ServiceCategory {
 // Core Services
 export const coreServices: Service[] = [
     {
-    title: 'Training and Mentorship',
+    title: 'Academy: training and courses',
     description: 'Corporate AI training catalogue: 25 courses in 10 tracks, from AI for every employee to GenAI and agentic AI engineering, plus a 3-month career cohort for individuals.',
     icon: '🥇',
     href: '/academy',
@@ -225,6 +225,42 @@ export interface ShowcaseService {
 
 export const serviceShowcase: ShowcaseService[] = [
     {
+        service: 'consultancy',
+        title: 'AI Strategy & Roadmap',
+        icon: '🎯',
+        href: '/services/ai-strategy',
+        blurb: 'Turn AI from a buzzword into a clear, actionable plan for your business.',
+        points: ['AI maturity & high-value use cases', 'Feasibility and investment case', 'Adoption roadmap'],
+        gradient: 'from-slate-900 via-blue-900 to-blue-600',
+    },
+    {
+        service: 'academy',
+        title: 'Corporate AI Training',
+        icon: '🎓',
+        href: '/academy',
+        blurb: 'Role-based learning: 25 courses across 10 tracks, from AI for every employee to agentic AI engineering.',
+        points: ['Levels L1 awareness to L4 advanced', 'Customised to your context', 'Verified certificates'],
+        gradient: 'from-blue-900 via-indigo-800 to-purple-600',
+    },
+    {
+        service: 'academy',
+        title: 'Agentic AI & LLM Economics',
+        icon: '🧩',
+        href: '/academy/agentic-ai-llm-economics',
+        blurb: 'A working workshop: build a grounded assistant and an agent on your own material, and learn what it costs.',
+        points: ['1 or 2 days, onsite or virtual', 'Every lab: no-code + code path', 'Runnable demos'],
+        gradient: 'from-slate-950 via-amber-900 to-amber-600',
+    },
+    {
+        service: 'academy',
+        title: 'GenAI & Agentic AI Engineer Cohort',
+        icon: '🚀',
+        href: '/academy/genai-agentic-cohort',
+        blurb: '12-week mentorship for professionals moving into AI engineering.',
+        points: ['Capstone projects', 'Deployment & evaluation', 'Interview preparation'],
+        gradient: 'from-indigo-950 via-violet-800 to-cyan-600',
+    },
+    {
         service: 'engineering',
         title: 'Offline AI',
         icon: '🔌',
@@ -286,41 +322,5 @@ export const serviceShowcase: ShowcaseService[] = [
         blurb: 'Make models scalable, secure and production-ready with modern MLOps practice.',
         points: ['CI/CD for AI models', 'Monitoring & logging', 'AWS, GCP or Azure'],
         gradient: 'from-slate-900 via-slate-700 to-blue-600',
-    },
-    {
-        service: 'consultancy',
-        title: 'AI Strategy & Roadmap',
-        icon: '🎯',
-        href: '/services/ai-strategy',
-        blurb: 'Turn AI from a buzzword into a clear, actionable plan for your business.',
-        points: ['AI maturity & high-value use cases', 'Feasibility and investment case', 'Adoption roadmap'],
-        gradient: 'from-slate-900 via-blue-900 to-blue-600',
-    },
-    {
-        service: 'mentorship',
-        title: 'Corporate AI Training',
-        icon: '🎓',
-        href: '/academy',
-        blurb: 'Role-based learning: 25 courses across 10 tracks, from AI for every employee to agentic AI engineering.',
-        points: ['Levels L1 awareness to L4 advanced', 'Customised to your context', 'Verified certificates'],
-        gradient: 'from-blue-900 via-indigo-800 to-purple-600',
-    },
-    {
-        service: 'mentorship',
-        title: 'Agentic AI & LLM Economics',
-        icon: '🧩',
-        href: '/academy/agentic-ai-llm-economics',
-        blurb: 'A working workshop: build a grounded assistant and an agent on your own material, and learn what it costs.',
-        points: ['1 or 2 days, onsite or virtual', 'Every lab: no-code + code path', 'Runnable demos'],
-        gradient: 'from-slate-950 via-amber-900 to-amber-600',
-    },
-    {
-        service: 'mentorship',
-        title: 'GenAI & Agentic AI Engineer Cohort',
-        icon: '🚀',
-        href: '/academy/genai-agentic-cohort',
-        blurb: '12-week mentorship for professionals moving into AI engineering.',
-        points: ['Capstone projects', 'Deployment & evaluation', 'Interview preparation'],
-        gradient: 'from-indigo-950 via-violet-800 to-cyan-600',
     },
 ]

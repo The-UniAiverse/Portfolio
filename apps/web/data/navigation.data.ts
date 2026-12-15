@@ -4,7 +4,7 @@ export interface NavLink {
 }
 
 // The logo links home, so there is no "Home" item. "Services" is not listed here: the header renders it as a dropdown after About,
-// built from data/offerings.data.ts (Engineering and Consultancy; Mentorship lives under Academy).
+// built from data/offerings.data.ts (Consultancy and Engineering; Academy has its own link).
 export const navLinks: NavLink[] = [
   { href: '/#about', label: 'About' },
   { href: '/academy', label: 'Academy' },

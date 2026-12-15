@@ -1,8 +1,8 @@
-// The three services uniAiverse offers. Single source for the /services page, the homepage (hero panel and
+// The three services uniAiverse offers, in this order: Consultancy, Academy, Engineering. Single source for the /services page, the homepage (hero panel and
 // services carousel), the header menu and the footer.
 
 export interface Offering {
-  id: 'engineering' | 'consultancy' | 'mentorship'
+  id: 'consultancy' | 'academy' | 'engineering'
   number: string
   icon: string
   title: string
@@ -22,8 +22,56 @@ export interface Offering {
 
 export const offerings: Offering[] = [
   {
-    id: 'engineering',
+    id: 'consultancy',
     number: '01',
+    icon: '🧭',
+    title: 'Consultancy',
+    verbs: ['Assess', 'Prioritize', 'Decide'],
+    tagline: 'We guide your AI projects from idea to decision.',
+    summary:
+      'Independent advice for the projects you are planning or already running: what to build, how to build it, and what it will cost.',
+    includes: [
+      'AI strategy and project roadmaps',
+      'Use-case discovery and feasibility',
+      'Architecture and tech-stack reviews',
+      'Build-vs-buy and vendor selection',
+      'LLM cost estimation and delivery oversight',
+    ],
+    forWho: 'Founders and leaders deciding where AI fits and how to deliver it.',
+    links: [
+      { label: 'AI strategy & roadmap', href: '/services/ai-strategy' },
+      { label: 'GenAI for business', href: '/services/genai-business' },
+    ],
+    cta: { label: 'Book a consultation', href: '/services#contact' },
+  },
+  {
+    id: 'academy',
+    number: '02',
+    icon: '🎓',
+    title: 'Academy',
+    verbs: ['Learn', 'Build', 'Grow'],
+    tagline: 'We train teams and mentor individuals.',
+    summary:
+      'Role-based AI courses for companies, a hands-on mentorship cohort and software engineering courses for individuals, built around real projects, not theory.',
+    includes: [
+      '25 courses across 10 tracks, from AI for All to Agentic AI',
+      'Corporate training and working workshops',
+      '12-week GenAI & Agentic AI mentorship cohort',
+      'Software engineering: DSA, MERN / MEAN & Next.js, Full Stack and Full Stack DevOps',
+      'Capstone projects, reviews and interview preparation',
+    ],
+    forWho: 'Companies upskilling their people, and students or professionals moving into AI or software engineering.',
+    links: [
+      { label: 'Academy & course catalogue', href: '/academy' },
+      { label: 'Agentic AI & LLM Economics workshop', href: '/academy/agentic-ai-llm-economics' },
+      { label: '12-week cohort', href: '/academy/genai-agentic-cohort' },
+      { label: 'Full Stack DevOps: 0 → 1 Engineer', href: '/academy/full-stack-devops' },
+    ],
+    cta: { label: 'Visit the Academy', href: '/academy' },
+  },
+  {
+    id: 'engineering',
+    number: '03',
     icon: '⚙️',
     title: 'Engineering',
     verbs: ['Design', 'Build', 'Deploy'],
@@ -51,51 +99,5 @@ export const offerings: Offering[] = [
       { label: 'MLOps', href: '/services/mlops' },
     ],
     cta: { label: 'Discuss your build', href: '/services#contact' },
-  },
-  {
-    id: 'consultancy',
-    number: '02',
-    icon: '🧭',
-    title: 'Consultancy',
-    verbs: ['Assess', 'Prioritize', 'Decide'],
-    tagline: 'We guide your AI projects from idea to decision.',
-    summary:
-      'Independent advice for the projects you are planning or already running: what to build, how to build it, and what it will cost.',
-    includes: [
-      'AI strategy and project roadmaps',
-      'Use-case discovery and feasibility',
-      'Architecture and tech-stack reviews',
-      'Build-vs-buy and vendor selection',
-      'LLM cost estimation and delivery oversight',
-    ],
-    forWho: 'Founders and leaders deciding where AI fits and how to deliver it.',
-    links: [
-      { label: 'AI strategy & roadmap', href: '/services/ai-strategy' },
-      { label: 'GenAI for business', href: '/services/genai-business' },
-    ],
-    cta: { label: 'Book a consultation', href: '/services#contact' },
-  },
-  {
-    id: 'mentorship',
-    number: '03',
-    icon: '🎓',
-    title: 'Mentorship',
-    verbs: ['Learn', 'Build', 'Grow'],
-    tagline: 'We train teams and mentor individuals.',
-    summary:
-      'Role-based courses for companies and a hands-on mentorship cohort for individuals, built around real projects, not theory.',
-    includes: [
-      '25 courses across 10 tracks, from AI for All to Agentic AI',
-      'Corporate training and working workshops',
-      '12-week GenAI & Agentic AI mentorship cohort',
-      'Capstone projects, reviews and interview preparation',
-    ],
-    forWho: 'Companies upskilling their people, and students or professionals moving into AI.',
-    links: [
-      { label: 'Academy & course catalogue', href: '/academy' },
-      { label: 'Agentic AI & LLM Economics workshop', href: '/academy/agentic-ai-llm-economics' },
-      { label: '12-week cohort', href: '/academy/genai-agentic-cohort' },
-    ],
-    cta: { label: 'Visit the Academy', href: '/academy' },
   },
 ]

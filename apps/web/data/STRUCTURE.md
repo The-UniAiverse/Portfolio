@@ -159,7 +159,7 @@
 ```typescript
 {
   navLinks: [{ href, label }],
-  (Services menu: built from data/offerings.data.ts, minus Mentorship, which is the Academy link)
+  (Services menu: built from data/offerings.data.ts, minus Academy, which has its own link; order: Consultancy, Academy, Engineering)
 }
 ```
 

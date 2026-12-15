@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 // Posts to /api/contact (saved in MongoDB, emailed to training@ via lib/contact-mail.ts).
-const SERVICE = 'Mentorship: training and courses'
+const SERVICE = 'Academy: training and courses'
 
 type Who = 'me' | 'team'
 

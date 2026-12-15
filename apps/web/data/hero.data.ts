@@ -9,7 +9,7 @@ export const heroData = {
         suffix: '',
     },
     subheading:
-        'We build AI products and full-stack applications, advise on the AI projects you are planning, and train your people to run them.',
+        'We advise on the AI projects you are planning, train your people through our Academy, and build the AI products and applications that run them.',
     tagline: {
         main: 'You dream it. We deliver it.',
         sub: 'Let\'s make AI your business\'s best decision ever.',

@@ -12,8 +12,8 @@ import ThemeToggle from '@/components/academy/ThemeToggle'
 // The Services dropdown sits after this many nav links (About).
 const SERVICES_AFTER = navLinks.findIndex((l) => l.label === 'About') + 1
 
-// Mentorship (training and courses) has its own top-level "Academy" link, so the menu lists the other services.
-const menuServices = offerings.filter((o) => o.id !== 'mentorship')
+// Academy (training and courses) has its own top-level "Academy" link, so the menu lists the other services.
+const menuServices = offerings.filter((o) => o.id !== 'academy')
 
 /** Colours per variant: "deck" is the dark site header; "light" follows the light/dark theme of the light pages (components/LightShell.tsx). */
 const styles = {

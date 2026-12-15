@@ -6,10 +6,10 @@ import Contact from '@/components/Contact'
 import { offerings } from '@/data/offerings.data'
 
 export const metadata: Metadata = {
-  title: 'Services: AI Engineering, Consultancy & Mentorship | uniAiverse',
+  title: 'Services: AI Consultancy, Academy & Engineering | uniAiverse',
   description:
-    'Three ways we help: we build AI products and full-stack applications, we advise on AI projects, and we train teams and mentor individuals.',
-  keywords: 'AI engineering, AI product development, full-stack AI applications, AI consultancy, AI strategy, AI training, AI mentorship, AI courses',
+    'Three ways we help: we advise on AI projects, we train teams and individuals through the uniAiverse Academy, and we build AI products and full-stack applications.',
+  keywords: 'AI consultancy, AI strategy, AI Academy, AI training, AI courses, AI mentorship, AI engineering, AI product development, full-stack AI applications',
 }
 
 export default function ServicesPage() {
@@ -26,7 +26,7 @@ export default function ServicesPage() {
               Three ways we help you <span className="bg-gradient-to-r from-amber-200 to-cyan-200 bg-clip-text text-transparent">put AI to work.</span>
             </h1>
             <p className="text-xl text-white/65 mt-6 max-w-2xl leading-relaxed">
-              We build it, we advise on it, or we teach your people to do it themselves. Pick one, or combine them.
+              We advise on it, we teach your people to do it themselves, or we build it. Pick one, or combine them.
             </p>
 
             <nav aria-label="Our services" className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
