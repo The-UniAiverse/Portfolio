@@ -49,12 +49,12 @@ const Footer = () => {
             <h3 className="text-lg font-bold mb-4 text-primary-light">Company</h3>
             <ul className="space-y-2">
               {footerCompany.map((item) => (
-                <li key={item}>
+                <li key={item.href}>
                   <Link
-                    href="#"
+                    href={item.href}
                     className="text-secondary/80 hover:text-primary-light transition-colors duration-300 text-sm"
                   >
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}

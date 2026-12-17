@@ -35,7 +35,7 @@ export default function Spotlight() {
             </div>
           </Link>
 
-          <Link href="/tools" className="group relative overflow-hidden rounded-3xl bg-primary-dark p-8 md:p-12 text-secondary shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <Link href="/labs#tools" className="group relative overflow-hidden rounded-3xl bg-primary-dark p-8 md:p-12 text-secondary shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
             <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-primary-light/25 blur-3xl transition-transform duration-500 group-hover:scale-125" aria-hidden="true" />
             <div className="relative">
               <p className="kicker mb-3">AI tools</p>

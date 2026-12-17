@@ -4,12 +4,15 @@ import LightShell from '@/components/LightShell'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
 import { Eyebrow } from '@/components/academy/ui'
 import { CHANNEL_URL, playlistUrl, videoSeries, videoThumb, type Video, type VideoSeries } from '@/data/demos.data'
+
+// Short-form series only. Prototype demos (the "products" playlist) are shown in Labs (app/labs).
+const shortSeries = videoSeries.filter((s) => s.format === 'short')
 import { getSeriesVideos } from '@/lib/youtube'
 
 export const metadata: Metadata = {
-  title: 'Demos: private and offline AI, running | uniAiverse',
+  title: 'Videos: AI Insights and AI Evolution | uniAiverse',
   description:
-    'Watch the AI we engineer running for real: Offline AI and Live Labs Pro, private agentic AI that works inside your own infrastructure. Plus short videos on AI in practice and the story of AI.',
+    'Short videos from uniAiverse: AI Insights on putting AI to work past the hype, and AI Evolution, the story of artificial intelligence one milestone at a time.',
 }
 
 // New videos in the YouTube playlists appear within the hour.
@@ -50,32 +53,6 @@ function SeriesHeader({ s }: { s: VideoSeries }) {
   )
 }
 
-/** Product demos: each one large, alternating sides. */
-function Products({ s, videos }: { s: VideoSeries; videos: Video[] }) {
-  if (!videos.length) return null
-  return (
-    <section id={s.id} className="scroll-mt-24 pb-20 md:pb-28">
-      <div className="container mx-auto px-6">
-        <SeriesHeader s={s} />
-        <div className="space-y-16 md:space-y-24">
-          {videos.map((v, i) => (
-            <article key={v.youtubeId} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-              <div className={i % 2 ? 'lg:order-2' : ''}>
-                <YouTubeEmbed youtubeId={v.youtubeId} title={v.title} thumb={videoThumb(v.youtubeId)} priority={i === 0} />
-              </div>
-              <div className={i % 2 ? 'lg:order-1' : ''}>
-                <span className="font-mono text-sm text-a-muted">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 font-display text-3xl leading-tight text-a-ink md:text-4xl">{v.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed text-a-muted">{v.summary}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /** A series of YouTube Shorts: vertical cards. */
 function Shorts({ s, videos }: { s: VideoSeries; videos: Video[] }) {
   if (!videos.length) return null
@@ -97,27 +74,27 @@ function Shorts({ s, videos }: { s: VideoSeries; videos: Video[] }) {
   )
 }
 
-export default async function DemosPage() {
-  const loaded = await Promise.all(videoSeries.map(async (s) => ({ s, videos: await getSeriesVideos(s) })))
+export default async function VideosPage() {
+  const loaded = await Promise.all(shortSeries.map(async (s) => ({ s, videos: await getSeriesVideos(s) })))
 
   return (
-    <LightShell cta={{ label: 'Book a live demo', href: '/#contact' }}>
+    <LightShell cta={{ label: 'Talk to us', href: '/#contact' }}>
       <main>
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative overflow-hidden pt-32 pb-14 md:pt-40 md:pb-20">
           <div className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-a-brand-soft blur-3xl opacity-70" aria-hidden="true" />
           <div className="container relative mx-auto px-6">
             <div className="max-w-4xl animate-rise-in">
-              <Eyebrow className="mb-7">Demos</Eyebrow>
+              <Eyebrow className="mb-7">Videos</Eyebrow>
               <h1 className="font-display text-[2.9rem] leading-[1.02] tracking-tight text-a-ink sm:text-6xl xl:text-7xl text-balance">
-                Don’t take our word for it. <span className="italic text-a-brand">Watch it run.</span>
+                AI, explained <span className="italic text-a-brand">in a minute.</span>
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-a-muted md:text-xl">
-                Private, agentic AI we have engineered, running end to end, including Offline AI that works inside your own
-                infrastructure. Plus short videos on AI in practice and how it all began.
+                Short takes on putting AI to work past the hype, and the story of how AI began. To see our own AI running,
+                visit <Link href="/labs" className="font-semibold text-a-ink underline-offset-4 hover:underline">Labs</Link>.
               </p>
               <div className="mt-9 flex flex-wrap gap-2">
-                {videoSeries.map((s) => (
+                {shortSeries.map((s) => (
                   <a key={s.id} href={`#${s.id}`} className="rounded-full border border-a-line bg-a-card px-4 py-1.5 text-sm font-medium text-a-ink transition hover:border-a-ink/30">
                     {s.eyebrow}
                   </a>
@@ -131,25 +108,23 @@ export default async function DemosPage() {
           </div>
         </section>
 
-        {loaded.map(({ s, videos }) =>
-          s.format === 'short' ? <Shorts key={s.id} s={s} videos={videos} /> : <Products key={s.id} s={s} videos={videos} />
-        )}
+        {loaded.map(({ s, videos }) => <Shorts key={s.id} s={s} videos={videos} />)}
 
         {/* ── CTA ──────────────────────────────────────────────────────────── */}
         <section className="py-16 md:py-24">
           <div className="container mx-auto px-6">
             <div className="relative overflow-hidden rounded-[2.5rem] bg-a-ink px-8 py-16 text-center text-a-paper md:px-16 md:py-20">
               <div className="pointer-events-none absolute -left-24 -bottom-24 h-80 w-80 rounded-full bg-a-brand/30 blur-3xl" aria-hidden="true" />
-              <p className="relative text-xs font-semibold uppercase tracking-[0.25em] opacity-60">Seen enough?</p>
+              <p className="relative text-xs font-semibold uppercase tracking-[0.25em] opacity-60">Ready for the real thing?</p>
               <h2 className="relative mx-auto mt-5 max-w-3xl font-display text-4xl leading-tight md:text-6xl text-balance">
                 Let’s build yours, <span className="italic">online or off.</span>
               </h2>
               <div className="relative mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/#contact" className="rounded-full bg-a-paper px-7 py-4 font-semibold text-a-ink transition hover:opacity-90">
-                  Book a live demo
+                  Talk to us
                 </Link>
-                <Link href="/services/offline-ai" className="rounded-full border border-a-paper/25 px-7 py-4 font-semibold text-a-paper transition hover:border-a-paper/60">
-                  About Offline AI
+                <Link href="/labs" className="rounded-full border border-a-paper/25 px-7 py-4 font-semibold text-a-paper transition hover:border-a-paper/60">
+                  See our prototypes in Labs
                 </Link>
               </div>
             </div>

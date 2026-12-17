@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import LightShell from '@/components/LightShell'
-import { Reveal, Timeline, TimelineStop } from '@/components/work/Motion'
+import { Reveal, Timeline, TimelineStop } from '@/components/Motion'
 import { Check, Eyebrow, SectionTitle } from '@/components/academy/ui'
-import { featured, guideMe, industries, projects, results, sectors, type AiWork, type Project } from '@/data/work.data'
+import { featured, industries, projects, results, sectors, type AiWork, type Project } from '@/data/clients.data'
 
 export const metadata: Metadata = {
-  title: 'Our work | uniAiverse',
+  title: 'Clients: AI and software we have shipped | uniAiverse',
   description:
-    'Selected projects by uniAiverse: a booking platform for the Indian Army’s artillery museum, a college website and ERP, a D2C coffee brand with AI order agents, a dermatology clinic booking platform, a real-estate automation pipeline, and GuideMe, our offline AI platform.',
+    'Clients of uniAiverse and the results: a booking platform for the Indian Army’s artillery museum, AI order agents for a D2C coffee brand (32% profit growth), an enquiry automation pipeline for a real-estate advisory (70% lower manual cost), a college website and ERP, and a clinic booking platform.',
 }
 
 /** AI work delivered for the same client, appended under its website case study. */
@@ -132,7 +132,7 @@ export default function WorkPage() {
           <div className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-a-brand-soft blur-3xl opacity-70" aria-hidden="true" />
           <div className="container relative mx-auto px-6">
             <div className="max-w-4xl animate-rise-in">
-              <Eyebrow className="mb-7">Selected work</Eyebrow>
+              <Eyebrow className="mb-7">Clients</Eyebrow>
               <h1 className="font-display text-[2.9rem] leading-[1.02] tracking-tight text-a-ink sm:text-6xl xl:text-7xl text-balance">
                 Built, shipped, <span className="italic text-a-brand">and live.</span>
               </h1>
@@ -230,41 +230,20 @@ export default function WorkPage() {
           </div>
         </section>
 
-        {/* ── Our product: GuideMe ─────────────────────────────────────────── */}
-        <section id="guideme" aria-labelledby="guideme-title" className="scroll-mt-24 pb-24 md:pb-32">
+        {/* ── Labs: our own prototypes live on their own page ─────────────── */}
+        <section aria-label="Labs" className="pb-24 md:pb-28">
           <div className="container mx-auto px-6">
             <Reveal>
-            <article className="relative overflow-hidden rounded-[2.5rem] bg-a-ink p-8 text-a-paper md:p-14">
-              <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-a-brand/30 blur-3xl" aria-hidden="true" />
-              <div className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+              <Link href="/labs" className="group flex flex-col gap-6 rounded-[2rem] border border-a-line bg-a-card p-8 transition hover:border-a-ink/25 md:flex-row md:items-center md:justify-between md:p-10">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.25em] opacity-60">
-                    {String(projects.length + 2).padStart(2, '0')} · Our product · Offline AI
-                  </p>
-                  <p className="mt-6 text-lg font-medium opacity-80">{guideMe.name} {guideMe.version}</p>
-                  <h2 id="guideme-title" className="mt-2 font-display text-4xl leading-[1.08] md:text-5xl text-balance">{guideMe.title}</h2>
-                  <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-75">{guideMe.summary}</p>
-                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    {guideMe.links.map((l, i) => (
-                      <Link key={l.href} href={l.href}
-                        className={i === 0
-                          ? 'rounded-full bg-a-paper px-6 py-3 font-semibold text-a-ink transition hover:opacity-90'
-                          : 'font-semibold opacity-85 underline-offset-4 hover:underline'}>
-                        {l.label} →
-                      </Link>
-                    ))}
-                  </div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-a-accent">Labs</p>
+                  <p className="mt-3 font-display text-3xl leading-tight text-a-ink md:text-4xl text-balance">See what we are building next, in-house.</p>
+                  <p className="mt-2 text-a-muted">Prototypes like GuideMe, our offline AI, with their demos and our free AI tools.</p>
                 </div>
-                <ul className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2">
-                  {guideMe.features.map((f) => (
-                    <li key={f.title} className="bg-a-ink p-6">
-                      <p className="font-semibold">{f.title}</p>
-                      <p className="mt-1.5 text-sm leading-relaxed opacity-70">{f.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-a-ink px-6 py-3 font-semibold text-a-paper transition group-hover:bg-a-brand group-hover:text-a-on-brand">
+                  Visit Labs <span aria-hidden="true">→</span>
+                </span>
+              </Link>
             </Reveal>
           </div>
         </section>

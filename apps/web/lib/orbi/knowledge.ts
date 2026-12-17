@@ -9,7 +9,8 @@ import { servicePages } from '@/data/service-pages.data'
 import { offlineAI } from '@/data/offline-ai.data'
 import { videoSeries, playlistUrl, CHANNEL_URL } from '@/data/demos.data'
 import { placements } from '@/data/placements.data'
-import { featured, guideMe, projects } from '@/data/work.data'
+import { featured, projects } from '@/data/clients.data'
+import { prototypes, PROTOTYPE_NOTE } from '@/data/labs.data'
 import { tools } from '@/data/tools.data'
 import { contactInfo, office, officeDirectionsUrl } from '@/data/contact.data'
 import { socialLinks } from '@/data/social.data'
@@ -58,7 +59,7 @@ function offline(): string {
     `Why teams choose it:\n${lines(offlineAI.reasons.map((r) => `${r.title}: ${r.description}`))}`,
     `How a project runs:\n${lines(offlineAI.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.description}`))}`,
     `Built with: ${offlineAI.technologies.join(', ')}.`,
-    'Page: /services/offline-ai. Video demos: /demos.',
+    'Service page: /services/offline-ai. Our own offline AI prototype, GuideMe: /labs/guideme.',
   ].join('\n')
 }
 
@@ -69,7 +70,7 @@ function demos(): string {
         .map((v) => `  - ${v.title}`)
         .join('\n')}`,
   )
-  return `All demo videos are on /demos. YouTube channel: ${CHANNEL_URL}\n${series.join('\n')}`
+  return `Prototype demo videos are on /labs; the AI Insights and AI Evolution shorts are on /videos. YouTube channel: ${CHANNEL_URL}\n${series.join('\n')}`
 }
 
 function work(): string {
@@ -79,8 +80,18 @@ function work(): string {
     const res = p.ai.results.map((r) => `${r.value} ${r.label}`).join(', ')
     return `${base}. Also: ${p.ai.title} (${p.ai.kind}). ${p.ai.summary} Results: ${res}.`
   })
-  items.push(`Our own product, ${guideMe.name} ${guideMe.version}: ${guideMe.title}. ${guideMe.summary}`)
-  return lines(items) + '\nCase studies: /work'
+  return lines(items) + '\nAll client projects and results: /clients'
+}
+
+function labs(): string {
+  const items = prototypes.map(
+    (p) => `${p.name}${p.version ? ` ${p.version}` : ''} (PROTOTYPE): ${p.tagline}. ${p.summary}${p.page ? ` Page: ${p.page}` : ''}`,
+  )
+  return [
+    `Labs (/labs) shows our in-house prototypes and free tools. ${PROTOTYPE_NOTE}`,
+    'These are prototypes, NOT products for sale: never offer to sell, license, install or give access to them, and never quote availability. If someone wants one, offer to build something like it for their organisation (Offline AI service, /services/offline-ai) and point them to the contact form.',
+    lines(items),
+  ].join('\n')
 }
 
 function contact(): string {
@@ -118,13 +129,16 @@ ${academy.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n')}
 
 Placements: ${placementSummary()}
 
-## Demos
+## Videos
 ${demos()}
 
-## Our work (clients)
+## Clients
 ${work()}
 
-## Free AI tools
+## Labs (prototypes)
+${labs()}
+
+## Free AI tools (on /labs#tools, each at its own page)
 ${lines(tools.map((t) => `${t.title} → /tools/${t.slug}: ${t.description}`))}
 
 ## Contact

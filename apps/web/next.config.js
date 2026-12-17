@@ -18,7 +18,11 @@ const nextConfig = {
       })),
       // Retired pages.
       { source: '/pricing', destination: '/#contact', permanent: true },
-      { source: '/tools/readiness-audit', destination: '/tools', permanent: true },
+      { source: '/tools/readiness-audit', destination: '/labs#tools', permanent: true },
+      // Site restructure: Work is now Clients; Demos and the AI Tools list live in Labs (tool pages stay at /tools/<slug>).
+      { source: '/work', destination: '/clients', permanent: true },
+      { source: '/demos', destination: '/labs', permanent: true },
+      { source: '/tools', destination: '/labs#tools', permanent: true },
       // Training moved to the Academy (old catalogue and course URLs).
       { source: '/services/training', destination: '/academy', permanent: true },
       { source: '/services/training/:slug', destination: '/academy/:slug', permanent: true },

@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { navLinks } from '@/data/navigation.data'
+import { navLinks, type NavLink } from '@/data/navigation.data'
 import { offerings } from '@/data/offerings.data'
 import AuthButton from '@/components/auth/AuthButton'
 import BrandLogo from '@/components/BrandLogo'
@@ -47,6 +47,77 @@ const styles = {
   },
 }
 
+type Styles = (typeof styles)[keyof typeof styles]
+
+const Chevron = ({ open }: { open: boolean }) => (
+  <svg className={`w-4 h-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path d="M19 9l-7 7-7-7" />
+  </svg>
+)
+
+/** Desktop dropdown for a nav link with children (e.g. Resources). Opens on hover or click. */
+function DesktopDropdown({ link, s, active, className }: { link: NavLink; s: Styles; active: boolean; className: string }) {
+  const [open, setOpen] = useState(false)
+  const timer = useRef<NodeJS.Timeout | null>(null)
+  return (
+    <div
+      className={`relative ${className}`}
+      onMouseEnter={() => { if (timer.current) clearTimeout(timer.current); setOpen(true) }}
+      onMouseLeave={() => { timer.current = setTimeout(() => setOpen(false), 300) }}
+    >
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+        className={`${active ? s.active : s.link} transition-colors duration-300 font-medium flex items-center space-x-1`}>
+        <span>{link.label}</span>
+        <Chevron open={open} />
+      </button>
+      {open && (
+        <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[300px] whitespace-normal rounded-2xl shadow-2xl border p-2 animate-fade-in ${s.panel}`}>
+          <ul>
+            {link.children!.map((c) => (
+              <li key={c.href}>
+                <Link href={c.href} onClick={() => setOpen(false)} className={`group flex items-start gap-4 rounded-xl p-3 transition-colors ${s.item}`}>
+                  <span className={`w-10 h-10 shrink-0 rounded-lg border flex items-center justify-center text-lg ${s.icon}`} aria-hidden="true">{c.icon}</span>
+                  <span>
+                    <span className={`block font-semibold transition-colors ${s.itemTitle}`}>{c.label}</span>
+                    {c.text && <span className={`block text-sm leading-snug ${s.itemText}`}>{c.text}</span>}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Mobile version: a button that expands the child links in place. */
+function MobileDropdown({ link, s, className, onNavigate }: { link: NavLink; s: Styles; className: string; onNavigate: () => void }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className={className}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+        className={`${s.link} transition-colors duration-300 font-medium flex items-center space-x-1 w-full`}>
+        <span>{link.label}</span>
+        <Chevron open={open} />
+      </button>
+      {open && (
+        <div className={`mt-3 ml-4 space-y-1 rounded-xl p-3 ${s.mobilePanel}`}>
+          {link.children!.map((c) => (
+            <Link key={c.href} href={c.href} onClick={onNavigate} className={`flex items-center gap-3 transition-colors duration-300 py-2 ${s.link}`}>
+              <span className="text-lg" aria-hidden="true">{c.icon}</span>
+              <span>
+                <span className="block text-sm font-semibold">{c.label}</span>
+                {c.text && <span className={`block text-xs ${s.itemText}`}>{c.text}</span>}
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 const Header = ({ variant = 'deck', cta = { label: 'Get Started', href: '/#contact' } }: {
   variant?: 'deck' | 'light'
   /** The button at the end of the nav. */
@@ -85,7 +156,11 @@ const Header = ({ variant = 'deck', cta = { label: 'Get Started', href: '/#conta
 
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center gap-6 2xl:gap-8 whitespace-nowrap">
-            {navLinks.map((link, i) => (
+            {navLinks.map((link, i) => link.children ? (
+              <DesktopDropdown key={link.label} link={link} s={s}
+                active={link.children.some((c) => isActive(c.href))}
+                className={i < SERVICES_AFTER ? 'order-1' : 'order-3'} />
+            ) : (
               <Link
                 key={link.href}
                 href={link.href}
@@ -190,7 +265,11 @@ const Header = ({ variant = 'deck', cta = { label: 'Get Started', href: '/#conta
         {isMenuOpen && (
           <div className="xl:hidden mt-4 pb-4">
             <div className="flex flex-col gap-4">
-              {navLinks.map((link, i) => (
+              {navLinks.map((link, i) => link.children ? (
+                <MobileDropdown key={link.label} link={link} s={s}
+                  className={i < SERVICES_AFTER ? 'order-1' : 'order-3'}
+                  onNavigate={() => setIsMenuOpen(false)} />
+              ) : (
                 <Link
                   key={link.href}
                   href={link.href}

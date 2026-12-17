@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-// Scroll animations for the Work page. Everything is visible straight away for visitors who
+// Scroll animations (Clients and Labs pages). Everything is visible straight away for visitors who
 // prefer reduced motion (motion-safe: variants), and only CSS transforms/opacity are animated.
 
 /** Fades and slides its content up the first time it scrolls into view. */

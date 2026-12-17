@@ -1,4 +1,4 @@
-// Projects shown on /work. Keep every line to what was actually delivered and is visible on the live product.
+// Client projects shown on /clients. Keep every line to what was actually delivered and is visible on the live product.
 // Screenshots live in public/work/ (desktop 1440×900, mobile 390×844 @2x); re-capture them when a site changes.
 
 export interface Project {
@@ -133,25 +133,6 @@ export const sectors = [featured, ...projects].map((p) => p.sector)
 /** Results from AI work, for the band under the hero. */
 export const results = projects.flatMap((p) => (p.ai?.results ?? []).map((r) => ({ ...r, client: p.client })))
 
-/** Our own Offline AI product. */
-export const guideMe = {
-  name: 'GuideMe',
-  version: '6.1',
-  title: 'Private AI for every document, in every Indian language',
-  summary:
-    'A private AI platform in your browser. Add your files, ask questions, analyse data and run multi-step tasks. Everything runs on your own computer (macOS, Windows or Linux), and the cloud stays locked unless you deliberately open it.',
-  features: [
-    { title: 'Every file type', text: 'Word, PDF, PowerPoint, Excel, CSV, JSON, Parquet, Markdown, images, audio and video.' },
-    { title: 'Ask, analyse, act', text: 'Questions, data analysis and multi-step tasks in one place.' },
-    { title: 'Answers you can check', text: 'Every answer shows its sources, scores and steps.' },
-    { title: 'Stays on your computer', text: 'Runs locally; the cloud is locked unless you open it.' },
-  ],
-  links: [
-    { label: 'Explore Offline AI', href: '/services/offline-ai' },
-    { label: 'Watch the demo', href: '/demos' },
-  ],
-}
-
 /** Industries we have delivered for, with what we built there. Numbered on the page, in the same order as the projects. */
 export const industries = [
   { name: 'Defence', text: 'Online visit booking for the Indian Army’s artillery museum.', client: 'Indian Army' },
@@ -159,5 +140,4 @@ export const industries = [
   { name: 'Real estate', text: 'A company website, and an automation pipeline that raises and resolves enquiries.', client: 'Future Spaces Realty' },
   { name: 'Education', text: 'College websites, a full ERP, admissions and placements for a group of institutions.', client: 'Swami Vivekanand Group' },
   { name: 'Healthcare', text: 'Consultation booking and treatment pages built to be found by local patients.', client: 'Truderm Clinics' },
-  { name: 'Private & offline AI', text: 'GuideMe, our own platform, for teams whose data cannot leave the building.', client: 'Our product' },
 ]

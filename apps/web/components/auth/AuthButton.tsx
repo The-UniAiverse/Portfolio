@@ -67,7 +67,7 @@ export default function AuthButton({ mobile = false, onNavigate, tone = 'deck' }
             <div className="text-secondary font-semibold truncate">{name}</div>
             <div className="text-secondary/60 text-sm truncate">{email}</div>
           </div>
-          <Link href="/tools" onClick={() => setOpen(false)} className="block text-secondary hover:text-primary-light text-sm">My AI tools</Link>
+          <Link href="/labs#tools" onClick={() => setOpen(false)} className="block text-secondary hover:text-primary-light text-sm">My AI tools</Link>
           <button type="button" onClick={logout} className="w-full bg-primary hover:bg-primary-light text-secondary py-2 rounded-xl font-semibold text-sm transition-all duration-300">
             Sign out
           </button>
