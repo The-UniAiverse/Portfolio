@@ -1,4 +1,5 @@
-// Videos shown at /demos (and the Offline AI section). They live on YouTube and are embedded, so they cost our server nothing.
+// Videos: the "products" playlist holds prototype demos (shown in Labs, the homepage and the Offline AI page);
+// the Shorts series are shown at /videos. They live on YouTube and are embedded, so they cost our server nothing.
 //
 // The site reads each playlist's public YouTube feed every hour (lib/youtube.ts): a video added to one of these
 // playlists appears on the site by itself, with its YouTube title and the start of its description.
@@ -74,8 +75,6 @@ export const videoSeries: VideoSeries[] = [
     ],
   },
 ]
-
-export const hasDemos = videoSeries.some((s) => s.videos.length > 0)
 
 /** The Offline AI demo, shown on the homepage and the Offline AI page. */
 export const OFFLINE_AI_VIDEO = videoSeries[0].videos[0]

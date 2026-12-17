@@ -34,8 +34,8 @@ export default function OfflineAI() {
               <Link href="/services/offline-ai" className="rounded-full bg-amber-300 px-7 py-3.5 font-bold text-slate-900 transition-colors duration-300 hover:bg-amber-200">
                 Explore Offline AI →
               </Link>
-              <Link href="/demos" className="rounded-full border border-secondary/30 px-7 py-3.5 font-semibold transition-colors duration-300 hover:bg-white/10">
-                All demos
+              <Link href="/labs/guideme" className="rounded-full border border-secondary/30 px-7 py-3.5 font-semibold transition-colors duration-300 hover:bg-white/10">
+                See GuideMe in Labs
               </Link>
             </div>
           </div>

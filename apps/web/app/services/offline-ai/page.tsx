@@ -72,7 +72,7 @@ export default async function OfflineAIPage() {
                   ))}
                 </div>
                 <p className="mt-8 text-center">
-                  <Link href="/demos" className="font-semibold text-primary hover:text-primary-light">All demos →</Link>
+                  <Link href="/labs/guideme" className="font-semibold text-primary hover:text-primary-light">See GuideMe in Labs →</Link>
                 </p>
               </div>
             )}

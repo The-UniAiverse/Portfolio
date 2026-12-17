@@ -167,7 +167,7 @@
 ```typescript
 {
   footerServices: string[],
-  footerCompany: string[],
+  footerCompany: { label, href }[],
   footerAddress: { line1, line2, line3, line4, phone }
 }
 ```
