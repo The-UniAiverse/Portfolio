@@ -14,10 +14,10 @@ export const footerCompany = [
 ]
 
 export const footerAddress = {
-  line1: 'F/N. 5. First Floor, F building,',
-  line2: 'Monika Garden View,',
-  line3: 'Near Ropalas Company,',
-  line4: 'Pimpri, Pune, 411018.',
+  line1: 'Building E, Wing B, Rohan Height,',
+  line2: 'Atlas Colony, Mahesh Nagar,',
+  line3: 'Pimpri Colony, Pimpri-Chinchwad,',
+  line4: 'Maharashtra 411018',
   phone: '+91 8956837601',
 }
 

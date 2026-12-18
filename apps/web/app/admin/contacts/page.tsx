@@ -524,7 +524,7 @@ export default function ContactsAdmin() {
                   onChange={(e) => setInfoForm((f) => ({ ...f, details: e.target.value }))}
                   rows={4}
                   className="w-full bg-[#1E293B] border border-blue-900/40 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500 resize-none font-mono"
-                  placeholder={`e.g.\nF/N. 5. First Floor, F building,\nMonika Garden View,\nPimpri, Pune, 411018.`}
+                  placeholder={`e.g.\nBuilding E, Wing B, Rohan Height,\nAtlas Colony, Mahesh Nagar,\nPimpri-Chinchwad, Maharashtra 411018`}
                 />
               </div>
 
