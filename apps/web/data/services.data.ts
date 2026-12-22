@@ -253,11 +253,11 @@ export const serviceShowcase: ShowcaseService[] = [
     },
     {
         service: 'academy',
-        title: 'GenAI & Agentic AI Engineer Cohort',
+        title: 'Job-ready programs',
         icon: '🚀',
-        href: '/academy/genai-agentic-cohort',
-        blurb: '12-week mentorship for professionals moving into AI engineering.',
-        points: ['Capstone projects', 'Deployment & evaluation', 'Interview preparation'],
+        href: '/academy#programs',
+        blurb: 'Full Stack + AI, Forward Deployed Engineer, GenAI, Agentic AI, Backend, MERN / MEAN and DSA.',
+        points: ['Real projects', 'Mentor code reviews', 'Mock interviews'],
         gradient: 'from-indigo-950 via-violet-800 to-cyan-600',
     },
     {

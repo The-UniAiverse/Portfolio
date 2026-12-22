@@ -5,44 +5,30 @@ import Link from 'next/link'
 import { allCourses, courseHref, levels, tracks, type Level } from '@/data/training.data'
 import { LevelPill } from './ui'
 
-type For = 'all' | 'me' | 'team'
-
 const chip = (active: boolean) =>
   `shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${active ? 'border-a-ink bg-a-ink text-a-paper' : 'border-a-line bg-a-card text-a-muted hover:border-a-ink/30 hover:text-a-ink'}`
 
-/** Searchable, filterable course grid for the Academy home page. */
+/** Searchable, filterable grid of team courses for /academy/teams. */
 export default function CourseExplorer() {
-  const [audience, setAudience] = useState<For>('all')
   const [track, setTrack] = useState<string>('all')
   const [level, setLevel] = useState<Level | 0>(0)
   const [query, setQuery] = useState('')
 
-  const visibleTracks = tracks.filter((t) => (audience === 'me' ? t.individual : audience === 'team' ? !t.individual : true))
 
   const q = query.trim().toLowerCase()
   const courses = allCourses.filter((c) =>
-      (audience === 'all' || (audience === 'me') === !!c.track.individual) &&
       (track === 'all' || c.track.id === track) &&
       (!level || c.level === level) &&
       (!q || `${c.title} ${c.detail ?? ''} ${c.track.label} ${c.track.audience}`.toLowerCase().includes(q)))
 
-  const reset = () => { setAudience('all'); setTrack('all'); setLevel(0); setQuery('') }
-  const filtered = audience !== 'all' || track !== 'all' || level !== 0 || query !== ''
+  const reset = () => { setTrack('all'); setLevel(0); setQuery('') }
+  const filtered = track !== 'all' || level !== 0 || query !== ''
 
   return (
     <div>
       {/* Controls */}
       <div className="rounded-3xl border border-a-line bg-a-card p-4 md:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-          <div role="group" aria-label="Who is it for?" className="grid grid-cols-3 gap-1 rounded-xl bg-a-sunk p-1 lg:w-[22rem] shrink-0">
-            {([['all', 'All courses'], ['me', 'For me'], ['team', 'For my team']] as [For, string][]).map(([id, label]) => (
-              <button key={id} type="button" aria-pressed={audience === id}
-                onClick={() => { setAudience(id); setTrack('all') }}
-                className={`rounded-lg py-2 text-sm font-semibold transition ${audience === id ? 'bg-a-card text-a-ink shadow-sm ring-1 ring-a-line' : 'text-a-muted hover:text-a-ink'}`}>
-                {label}
-              </button>
-            ))}
-          </div>
           <label className="relative flex-1">
             <span className="sr-only">Search courses</span>
             <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-a-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" /></svg>
@@ -58,10 +44,10 @@ export default function CourseExplorer() {
             ))}
           </div>
         </div>
-        {visibleTracks.length > 1 && (
+        {tracks.length > 1 && (
           <div role="group" aria-label="Track" className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto border-t border-a-line pt-4">
             <button type="button" aria-pressed={track === 'all'} onClick={() => setTrack('all')} className={chip(track === 'all')}>All tracks</button>
-            {visibleTracks.map((t) => (
+            {tracks.map((t) => (
               <button key={t.id} type="button" aria-pressed={track === t.id} onClick={() => setTrack(t.id)} className={chip(track === t.id)}>
                 <span aria-hidden="true">{t.icon}</span> {t.label}
               </button>

@@ -1,32 +1,23 @@
-// Copy for the Academy pages (app/academy). Course facts come from data/training.data.ts (the brochure);
+// Copy for the Academy pages (app/academy). Programs for individuals: data/programs.data.ts.
+// Team course facts come from data/training.data.ts (the brochure); the comparison and FAQ below are for teams.
 // placements come from data/placements.data.ts. Keep claims here to what the brochure and the team can stand behind.
 
 export const academy = {
   name: 'uniAiverse Academy',
+  /** /academy: job-ready programs for individuals (data/programs.data.ts). */
   hero: {
-    kicker: 'uniAiverse Academy',
-    title: ['Your next opportunity in AI', 'starts here.'],
+    kicker: 'uniAiverse Academy · Job-ready programs',
+    title: ['Learn it. Build it.', 'Get hired.'],
     lead:
-      'Hands-on AI courses and a 12-week mentorship cohort, taught by engineers who build AI products for a living. Real projects, honest reviews, and people who stay with you until the work speaks for itself.',
+      'Seven job-ready programs taught by engineers who build software and AI for clients. You finish with deployed projects, mentor-reviewed code and interview practice: proof that you can do the job.',
   },
-  paths: [
-    {
-      id: 'individual',
-      eyebrow: 'For you',
-      title: 'Build a career in AI engineering',
-      body: 'A 12-week cohort for students and professionals moving into AI. You ship a capstone, get your work audited by mentors, and leave with a verified certificate.',
-      points: ['Capstone project you can demo', 'Mentor reviews and readiness audits', 'Interview preparation'],
-      cta: { label: 'See the cohort', href: '/academy/genai-agentic-cohort' },
-    },
-    {
-      id: 'team',
-      eyebrow: 'For your team',
-      title: 'Train every role, from boardroom to build',
-      body: '25 courses in 10 tracks, customised to your documents and workflows before day one. Onsite in Pune or virtual.',
-      points: ['Role-based tracks, levels L1 to L4', 'Every lab has a no-code and a code path', 'Slides, guides and demos stay with you'],
-      cta: { label: 'Browse team courses', href: '/academy#courses' },
-    },
-  ],
+  /** /academy/teams: corporate training (data/training.data.ts). */
+  teams: {
+    kicker: 'uniAiverse Academy · For teams',
+    title: ['Train every role,', 'from boardroom to build.'],
+    lead:
+      'Role-based AI courses for companies, customised to your documents and workflows before day one. Onsite in Pune, at your office or virtual.',
+  },
   comparison: {
     us: 'uniAiverse Academy',
     them: 'A typical AI course',
@@ -39,6 +30,7 @@ export const academy = {
       { topic: 'After the course', us: 'Slides, guides and demos stay with you', them: 'Access ends with the course' },
     ],
   },
+  /** FAQ for team training (/academy/teams and the team course pages). */
   faq: [
     {
       q: 'Who teaches the courses?',
@@ -55,10 +47,6 @@ export const academy = {
     {
       q: 'Do I get a certificate?',
       a: 'Yes. Every course ends with an assessment marked against a rubric, and you receive a verified certificate.',
-    },
-    {
-      q: 'Does the cohort guarantee a job?',
-      a: 'No one honest can promise that. What the 12-week cohort does promise: a capstone you can demo, mentor reviews and audits of your work, interview preparation and a verified certificate. That is what gets people hired.',
     },
     {
       q: 'Do we need our own AI API keys?',
