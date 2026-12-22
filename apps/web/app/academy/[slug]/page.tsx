@@ -14,19 +14,29 @@ import MobileEnquireBar from '@/components/academy/MobileEnquireBar'
 import PlacementWall from '@/components/academy/PlacementWall'
 import { Check, Eyebrow, Faq, LearnerPhoto, LevelPill, SampleTag, SectionTitle } from '@/components/academy/ui'
 import WorkshopDeck from '@/components/training/WorkshopDeck'
+import ProgramPage from '@/components/academy/ProgramPage'
+import { findProgram, programs, startFrom } from '@/data/programs.data'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return allCourses.map((c) => ({ slug: c.id }))
+  return [...programs, ...allCourses].map((c) => ({ slug: c.id }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const c = findCourse((await params).slug)
+  const slug = (await params).slug
+  const p = findProgram(slug)
+  if (p) {
+    return {
+      title: `${p.title}: job-ready program | uniAiverse Academy`,
+      description: `Become a job-ready ${p.role}. ${p.promise} Real projects, mentor code reviews and mock interviews. ${startFrom[p.startFrom].label}, onsite in Pune or online.`,
+    }
+  }
+  const c = findCourse(slug)
   if (!c) return {}
   return {
     title: `${c.title} | uniAiverse Academy`,
-    description: `${c.title}: a ${levels[c.level].label.toLowerCase()}-level ${c.track.promise ? '' : 'AI '}course (${c.duration}) for ${c.track.audience.replace(/ · /g, ', ')}. ${c.track.promise ?? levelPromise[c.level]}`,
+    description: `${c.title}: a ${levels[c.level].label.toLowerCase()}-level AI course (${c.duration}) for ${c.track.audience.replace(/ · /g, ', ')}. ${levelPromise[c.level]}`,
   }
 }
 
@@ -46,8 +56,6 @@ const fitFor: Record<Level, string> = {
 }
 
 function durationAnswer(c: CourseWithTrack) {
-  if (c.track.individual && c.track.promise) return `${c.title} runs for ${longDuration(c.duration)}.`
-  if (c.track.individual) return `${c.title} runs for ${longDuration(c.duration)} as a mentored cohort, ending with a capstone and a verified certificate.`
   if (/day/.test(c.duration)) return `${c.title} runs as a ${c.duration.replace('–', '- or ')} workshop, onsite or virtual.`
   return `${c.title} runs for ${longDuration(c.duration)} of contact time. Labs and the assessment are included in those hours.`
 }
@@ -90,12 +98,12 @@ function CourseTicket({ c }: { c: CourseWithTrack }) {
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
-  const c = findCourse((await params).slug)
+  const slug = (await params).slug
+  const program = findProgram(slug)
+  if (program) return <ProgramPage p={program} />
+  const c = findCourse(slug)
   if (!c) notFound()
 
-  const cohort = !!c.track.individual
-  // Software Engineering track: no AI-cohort or corporate-only promises; only what the Academy offers on every course.
-  const software = !!c.track.promise
   const placed = placementsFor(c.id, visiblePlacements())
   const trackCourses = allCourses.filter((o) => o.track.id === c.track.id)
   const next = nextCourses(c.id, 3)
@@ -105,36 +113,20 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const facts = [
     { label: 'Duration', value: longDuration(c.duration) },
     { label: 'Level', value: `${levels[c.level].short} · ${levels[c.level].label}` },
-    { label: 'Format', value: cohort && !software ? 'Mentor-led cohort' : 'Onsite Pune or virtual' },
+    { label: 'Format', value: 'Onsite Pune or virtual' },
     { label: 'Certificate', value: 'Verified' },
   ]
 
-  const included = software
-    ? [
-        { icon: '🧑‍💻', title: 'Taught by working engineers', text: 'The same engineers who build products for our clients.' },
-        { icon: '📍', title: 'Onsite or online', text: 'In Pune, or virtually.' },
-        { icon: '📝', title: 'Assessed against a rubric', text: 'Every course ends with an assessment.' },
-        { icon: '🏅', title: 'Verified certificate', text: 'Proof of skill, not just attendance.' },
-      ]
-    : cohort
-    ? [
-        { icon: '🛠️', title: 'Capstone project', text: 'A real system you design, build and demo, reviewed by mentors.' },
-        { icon: '🔍', title: 'Readiness audits', text: 'Your work audited against a rubric, so you know exactly where you stand.' },
-        { icon: '🧑‍🏫', title: 'Mentorship', text: 'Engineers who build AI products for clients, reviewing your work as you go.' },
-        { icon: '🎤', title: 'Interview preparation', text: 'Walk through your capstone the way interviewers will ask about it.' },
-        { icon: '🏅', title: 'Verified certificate', text: 'Proof of skill that links to an assessment, not just attendance.' },
-        { icon: '💻', title: 'Runnable demos', text: 'Code and demos you keep and build on after the cohort.' },
-      ]
-    : [
+  const included = [
         ...brochure.kit.map((k) => ({ icon: k.icon, title: k.text, text: '' })),
         { icon: '🎯', title: 'Customised to you', text: 'Your documents, workflows and sector go into the labs before day one.' },
         { icon: '🏅', title: 'Verified certificate', text: 'Every learner is assessed against a rubric.' },
         { icon: '📦', title: 'Materials stay', text: 'Slides, guides and demos stay usable after delivery.' },
-      ]
+  ]
 
   const faq = [
     { q: `How long is ${c.title}?`, a: durationAnswer(c) },
-    ...academy.faq.filter((f) => (software ? !/tailor|API keys|guarantee/.test(f.q) : cohort ? !/tailor|API keys/.test(f.q) : !/guarantee/.test(f.q))),
+    ...academy.faq,
   ]
 
   const sections = [
@@ -158,7 +150,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <li aria-hidden="true">/</li>
               {c.track.label !== c.title && (
                 <>
-                  <li><Link href="/academy#courses" className="hover:text-a-ink">{c.track.label}</Link></li>
+                  <li><Link href="/academy/teams#courses" className="hover:text-a-ink">{c.track.label}</Link></li>
                   <li aria-hidden="true">/</li>
                 </>
               )}
@@ -172,7 +164,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <h1 className="font-display text-5xl leading-[1.04] tracking-tight text-a-ink md:text-7xl text-balance">{c.title}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-a-muted md:text-xl">
               {c.detail && <span className="font-medium text-a-ink">{c.detail}. </span>}
-              {c.track.promise ?? levelPromise[c.level]}
+              {levelPromise[c.level]}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#enquire" className="rounded-full bg-a-ink px-7 py-4 text-center font-semibold text-a-paper transition hover:bg-a-brand hover:text-a-on-brand">
@@ -226,7 +218,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <SectionTitle eyebrow="Overview" title="Where this course takes you" />
               <p className="mt-6 text-lg leading-relaxed text-a-muted">
                 <span className="text-a-ink">{c.title}</span> is a {levels[c.level].label.toLowerCase()}-level course
-                {cohort && !c.track.promise ? ' and our career track for individuals' : ` in the ${c.track.label} track`}. {c.track.promise ?? levelPromise[c.level]}
+ in the {c.track.label} track. {levelPromise[c.level]}
               </p>
 
               <ol className="mt-10 grid grid-cols-4 gap-2" aria-label="Course level">
@@ -278,22 +270,21 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <div className="rounded-3xl border border-a-line bg-a-card p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.15em] text-a-muted">Made for</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
-                    {(cohort ? ['Students', 'Freshers', 'Career switchers', 'Working professionals'] : audienceList(c.track)).map((a) => (
+                    {audienceList(c.track).map((a) => (
                       <li key={a} className="rounded-full bg-a-sunk px-3.5 py-1.5 text-sm font-medium text-a-ink">{a}</li>
                     ))}
                   </ul>
                 </div>
                 <div className="rounded-3xl border border-a-line bg-a-card p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.15em] text-a-muted">You’ll fit right in if</p>
-                  <p className="mt-4 flex items-start gap-3 text-a-ink"><Check className="mt-0.5 text-a-success" />{c.track.fit ?? fitFor[c.level]}</p>
+                  <p className="mt-4 flex items-start gap-3 text-a-ink"><Check className="mt-0.5 text-a-success" />{fitFor[c.level]}</p>
                 </div>
               </div>
             </section>
 
             {/* What's included */}
             <section id="included" className="scroll-mt-40">
-              <SectionTitle eyebrow="What’s included" title={cohort ? 'Everything you need to get hired' : 'Every course ships as a complete kit'}
-                lead={cohort ? undefined : brochure.aiModes} />
+              <SectionTitle eyebrow="What’s included" title="Every course ships as a complete kit" lead={brochure.aiModes} />
               <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-a-line bg-a-line sm:grid-cols-2 xl:grid-cols-3">
                 {included.map((k) => (
                   <li key={k.title} className="bg-a-card p-6">
@@ -320,7 +311,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                       <Eyebrow className="mb-4">Syllabus</Eyebrow>
                       <h2 className="font-display text-3xl leading-tight text-a-ink md:text-4xl text-balance">Get the module-by-module syllabus</h2>
                       <p className="mt-4 max-w-xl leading-relaxed text-a-muted">
-                        Every module, lab and assessment for {c.title}, with fees and upcoming dates. {cohort ? 'Tell us your background and we will show you the path from here.' : 'For teams, we tailor it to your context first.'}
+                        Every module, lab and assessment for {c.title}, with fees and upcoming dates. For teams, we tailor it to your context first.
                       </p>
                     </div>
                     <a href="#enquire" className="inline-flex items-center justify-center gap-2 rounded-full bg-a-ink px-7 py-4 font-semibold text-a-paper transition hover:bg-a-brand hover:text-a-on-brand">
@@ -349,8 +340,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
 
           {/* Sticky enquiry */}
           <aside id="enquire" className="scroll-mt-32 lg:sticky lg:top-40 lg:self-start">
-            <EnquiryForm course={c.title} defaultWho={cohort ? 'me' : 'team'} title="Get the syllabus & fees"
-              subtitle={`${longDuration(c.duration)} · ${levels[c.level].short} ${levels[c.level].label} · ${cohort && !software ? 'Mentor-led cohort' : 'Onsite or virtual'}`} />
+            <EnquiryForm course={c.title} defaultWho="team" title="Get the syllabus & fees"
+              subtitle={`${longDuration(c.duration)} · ${levels[c.level].short} ${levels[c.level].label} · Onsite or virtual`} />
             <p className="mt-4 text-center text-sm text-a-muted">
               Prefer email? <a href={`mailto:${brochure.email}?subject=${encodeURIComponent(c.title)}`} className="font-semibold text-a-ink hover:text-a-brand">{brochure.email}</a>
             </p>

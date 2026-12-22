@@ -18,10 +18,10 @@ export const contactInfo: ContactInfo[] = [
     icon: '📍',
     title: 'Address',
     details: [
-      'F/N. 5. First Floor, F building,',
-      'Monika Garden View,',
-      'Near Ropalas Company,',
-      'Pimpri, Pune, 411018.',
+      'Building E, Wing B, Rohan Height,',
+      'Atlas Colony, Mahesh Nagar,',
+      'Pimpri Colony, Pimpri-Chinchwad,',
+      'Maharashtra 411018',
     ],
   },
   {
@@ -48,9 +48,9 @@ export const contactInfo: ContactInfo[] = [
 // Keep name and address exactly as they appear on the profile.
 export const office = {
   name: 'uniAiverse',
-  street: 'F/N. 5, First Floor, F Building, Monika Garden View, Near Ropalas Company',
-  locality: 'Pimpri',
-  city: 'Pune',
+  street: 'Building E, Wing B, Rohan Height, Atlas Colony, Mahesh Nagar',
+  locality: 'Pimpri Colony',
+  city: 'Pimpri-Chinchwad',
   region: 'Maharashtra',
   postalCode: '411018',
   country: 'IN',

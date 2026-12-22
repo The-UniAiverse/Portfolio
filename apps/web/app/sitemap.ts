@@ -3,6 +3,7 @@ import path from 'node:path'
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
 import { allCourses } from '@/data/training.data'
+import { programs } from '@/data/programs.data'
 import { tools } from '@/data/tools.data'
 import { videoSeries } from '@/data/demos.data'
 import { getPublishedPosts } from '@/lib/blog'
@@ -43,7 +44,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/labs/guideme', 0.7),
     ...(hasShorts ? [page('/videos', 0.6, 'weekly')] : []),
     ...(hasPosts ? [page('/blog', 0.6, 'weekly')] : []),
-    ...allCourses.map((c) => page(`/academy/${c.id}`, 0.8)),
+    ...programs.map((p) => page(`/academy/${p.id}`, 0.9)),
+    page('/academy/teams', 0.8),
+    ...allCourses.map((c) => page(`/academy/${c.id}`, 0.7)),
     ...servicePageSlugs().map((s) => page(`/services/${s}`, 0.7)),
     ...tools.map((t) => page(`/tools/${t.slug}`, 0.5)),
   ]

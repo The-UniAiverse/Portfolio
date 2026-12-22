@@ -26,6 +26,10 @@ const nextConfig = {
       // Training moved to the Academy (old catalogue and course URLs).
       { source: '/services/training', destination: '/academy', permanent: true },
       { source: '/services/training/:slug', destination: '/academy/:slug', permanent: true },
+      // Academy restructure: individual courses became job-ready programs (data/programs.data.ts).
+      { source: '/academy/genai-agentic-cohort', destination: '/academy/genai-engineering', permanent: true },
+      { source: '/academy/full-stack-development', destination: '/academy/fullstack-ai-engineering', permanent: true },
+      { source: '/academy/full-stack-devops', destination: '/academy/backend-first-principles', permanent: true },
     ]
   },
   images: {

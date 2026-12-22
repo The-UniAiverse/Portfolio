@@ -1,6 +1,6 @@
 // Training catalogue. Source of truth: the official "Corporate AI Training Catalogue" brochure
-// (25 courses, 10 tracks) and the "Agentic AI & LLM Economics" workshop preview deck, plus the
-// Software Engineering track added by the team (titles and durations as they gave them).
+// (25 courses) and the "Agentic AI & LLM Economics" workshop preview deck. Shown on /academy/teams.
+// Job-ready programs for individuals are in data/programs.data.ts.
 // Do not add courses, durations or claims here that the team has not confirmed.
 
 export type Level = 1 | 2 | 3 | 4
@@ -28,12 +28,6 @@ export interface Track {
   label: string
   audience: string
   courses: Course[]
-  /** The career track for individuals; shown apart from the corporate tracks. */
-  individual?: boolean
-  /** What the learner can do afterwards. Overrides the per-level line (levelPromise), which is about AI. */
-  promise?: string
-  /** "Who it is for" line on course pages. Overrides the per-level line, which is about AI. */
-  fit?: string
 }
 
 export const tracks: Track[] = [
@@ -134,42 +128,10 @@ export const tracks: Track[] = [
       { id: 'governance-practitioner', title: 'AI Governance Practitioner', detail: 'EU AI Act · NIST AI RMF · ISO 42001', level: 3, duration: '16 h' },
     ],
   },
-  {
-    id: 'individual',
-    icon: '🚀',
-    label: 'Individual Professionals',
-    audience: 'Career track → mentorship program',
-    individual: true,
-    courses: [
-      {
-        id: 'genai-agentic-cohort',
-        title: 'Generative & Agentic AI Engineer',
-        detail: '3-month cohort · capstone, audits, verified certificate',
-        level: 3,
-        duration: '12 wk',
-      },
-    ],
-  },
-  {
-    id: 'software-engineering',
-    icon: '💻',
-    label: 'Software Engineering',
-    audience: 'Students · developers · career switchers',
-    individual: true,
-    promise: 'Build and ship real software: solve problems with the right data structures, write full-stack apps and run them in production.',
-    fit: 'You are a student, a developer or switching careers, and want strong engineering foundations.',
-    courses: [
-      { id: 'dsa', title: 'Data Structures & Algorithms (DSA)', detail: 'Data structures, algorithms and problem solving', level: 2, duration: '12 wk' },
-      { id: 'mern-mean-nextjs', title: 'MERN / MEAN & Next.js', detail: 'MongoDB, Express, React or Angular, Node.js and Next.js', level: 3, duration: '12 wk' },
-      { id: 'full-stack-development', title: 'Full Stack Development', detail: 'Frontend, backend and databases, end to end', level: 3, duration: '12 wk' },
-      { id: 'full-stack-devops', title: 'Full Stack DevOps: 0 → 1 Engineer', detail: 'Full stack and DevOps engineering, from first principles', level: 3, duration: '16 wk' },
-    ],
-  },
 ]
 
-export const corporateTracks = tracks.filter((t) => !t.individual)
-/** The AI career track (the 12-week cohort). The Software Engineering track is also for individuals. */
-export const individualTrack = tracks.find((t) => t.individual)!
+/** Every track here is a corporate track; job-ready programs for individuals are in data/programs.data.ts. */
+export const corporateTracks = tracks
 export const allCourses = tracks.flatMap((t) => t.courses.map((c) => ({ ...c, track: t })))
 export type CourseWithTrack = (typeof allCourses)[number]
 
@@ -308,9 +270,6 @@ export const courseHref = (id: string) => `/academy/${id}`
 
 export const findCourse = (id: string) => allCourses.find((c) => c.id === id)
 
-/** The cohort for individuals (the career track). */
-export const cohortCourse = allCourses.find((c) => c.track.individual)!
-
 /** Audience of a track as a list, e.g. "CXOs · board · founders" → ["CXOs", "board", "founders"]. */
 export const audienceList = (t: Track) => t.audience.split(' · ').map((a) => a.charAt(0).toUpperCase() + a.slice(1))
 
@@ -319,6 +278,6 @@ export function nextCourses(id: string, count = 3): CourseWithTrack[] {
   const c = findCourse(id)
   if (!c) return []
   const sameTrack = allCourses.filter((o) => o.track.id === c.track.id && o.id !== id)
-  const up = allCourses.filter((o) => o.track.id !== c.track.id && !o.track.individual && (o.level === c.level + 1 || o.level === c.level))
+  const up = allCourses.filter((o) => o.track.id !== c.track.id && (o.level === c.level + 1 || o.level === c.level))
   return [...sameTrack, ...up].slice(0, count)
 }

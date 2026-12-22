@@ -55,7 +55,7 @@ const Chevron = ({ open }: { open: boolean }) => (
   </svg>
 )
 
-/** Desktop dropdown for a nav link with children (e.g. Resources). Opens on hover or click. */
+/** Desktop dropdown for a nav link with children (none at the moment). Opens on hover or click. */
 function DesktopDropdown({ link, s, active, className }: { link: NavLink; s: Styles; active: boolean; className: string }) {
   const [open, setOpen] = useState(false)
   const timer = useRef<NodeJS.Timeout | null>(null)

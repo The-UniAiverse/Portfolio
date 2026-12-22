@@ -4,6 +4,7 @@
 
 import { tracks, levels, courseHref, levelPromise } from '@/data/training.data'
 import { academy } from '@/data/academy.data'
+import { jobReadySteps, programFaq, programs, startFrom } from '@/data/programs.data'
 import { offerings } from '@/data/offerings.data'
 import { servicePages } from '@/data/service-pages.data'
 import { offlineAI } from '@/data/offline-ai.data'
@@ -24,9 +25,20 @@ function courses(): string {
     const list = t.courses.map(
       (c) => `  - ${c.title}${c.detail ? ` (${c.detail})` : ''}, ${levels[c.level].short}, ${c.duration} → ${courseHref(c.id)}`,
     )
-    return `- ${t.icon} ${t.label}, for ${t.audience}${t.individual ? ' (for individuals, not companies)' : ''}${t.promise ? `. ${t.promise}` : ''}\n${list.join('\n')}`
+    return `- ${t.icon} ${t.label}, for ${t.audience}\n${list.join('\n')}`
   })
-  return `Levels:\n${lines(levelKey)}\n\nTracks and courses (title, level, duration → page):\n${byTrack.join('\n')}`
+  return `Levels:\n${lines(levelKey)}\n\nTeam training tracks and courses, for companies (title, level, duration → page):\n${byTrack.join('\n')}`
+}
+
+function jobReadyPrograms(): string {
+  const list = programs.map((p) =>
+    `- ${p.title} → /academy/${p.id}. Job: ${p.role}. ${p.promise} Start from: ${startFrom[p.startFrom].text}.${p.duration ? ` Duration: ${p.duration}.` : ' Duration: shared with the syllabus (do not guess it).'} Key skills: ${p.skills.slice(0, 8).join(', ')}.`,
+  )
+  return [
+    'Job-ready programs for individuals (students, freshers, career switchers, developers). These are what the Academy mainly offers to individuals:',
+    ...list,
+    `Every program includes: ${jobReadySteps.map((s) => s.title.toLowerCase()).join(', ')}. Never promise a job or a placement rate.`,
+  ].join('\n')
 }
 
 function placementSummary(): string {
@@ -108,7 +120,7 @@ function contact(): string {
 /** The full knowledge pack, as plain text for the system prompt. Built once per server instance. */
 export const ORBI_KNOWLEDGE = `
 ## About uniAiverse
-uniAiverse is an AI company in Pune, India. Three services, in this order: Consultancy (we advise on AI projects), Academy (we train teams and mentor individuals through courses and a 12-week cohort) and Engineering (we build AI products and apps). Website: https://uniaiverse.ai
+uniAiverse is an AI company in Pune, India. Three services, in this order: Consultancy (we advise on AI projects), Academy (job-ready programs for individuals, and AI courses for company teams) and Engineering (we build AI products and apps). Website: https://uniaiverse.ai
 
 ## Services
 ${services()}
@@ -118,13 +130,18 @@ ${offline()}
 
 ## Academy (training)
 ${academy.hero.lead}
-Paths:
-${lines(academy.paths.map((p) => `${p.title}: ${p.body} → ${p.cta.href}`))}
-Overview of all courses: /academy
+Academy page: /academy. Training for company teams: /academy/teams.
+
+${jobReadyPrograms()}
+
+Program FAQ:
+${programFaq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n')}
+
+Team training (for companies). ${academy.teams.lead}
 
 ${courses()}
 
-Academy FAQ:
+Team training FAQ:
 ${academy.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n')}
 
 Placements: ${placementSummary()}

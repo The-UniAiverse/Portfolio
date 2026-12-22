@@ -7,7 +7,7 @@ export interface NavItem {
 }
 
 export interface NavLink extends NavItem {
-  /** Turns the link into a dropdown (e.g. Resources). */
+  /** Turns the link into a dropdown (none at the moment). */
   children?: NavItem[]
 }
 
@@ -18,13 +18,7 @@ export const navLinks: NavLink[] = [
   { href: '/academy', label: 'Academy' },
   { href: '/clients', label: 'Clients' },
   { href: '/labs', label: 'Labs' },
-  {
-    href: '/blog',
-    label: 'Resources',
-    children: [
-      { href: '/blog', label: 'Blog', icon: '📝', text: 'Articles on putting AI to work' },
-      { href: '/videos', label: 'Videos', icon: '🎬', text: 'AI Insights and the story of AI' },
-    ],
-  },
+  // Blog is kept off the header until it has articles; the page still exists and is linked from the footer.
+  { href: '/videos', label: 'Videos' },
   { href: '/#contact', label: 'Contact' },
 ]

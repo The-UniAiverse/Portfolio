@@ -5,10 +5,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { LearnerStory, Outcome } from '@/data/learner-stories.data'
 import { allCourses, courseHref } from '@/data/training.data'
+import { programs } from '@/data/programs.data'
 
 const CYCLE_MS = 8000
 // Catalogue courses, as counted everywhere else on the site (the 12-week cohort is a separate program).
-const COURSE_COUNT = allCourses.filter((c) => !c.track.individual).length
+const COURSE_COUNT = allCourses.length + programs.length
 
 const STAMP: Record<Outcome['kind'], string> = { hired: 'Hired', promoted: 'Promoted', upskilled: 'Upskilled' }
 const AVATAR_TONES = [
@@ -18,7 +19,7 @@ const AVATAR_TONES = [
   'from-emerald-200 to-teal-600',
 ]
 
-const courseOf = (id: string) => allCourses.find((c) => c.id === id)
+const courseOf = (id: string) => programs.find((p) => p.id === id) ?? allCourses.find((c) => c.id === id)
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()
 
 function Avatar({ s, i, size }: { s: LearnerStory; i: number; size: number }) {
@@ -227,9 +228,9 @@ export default function LearnerStories({ stories }: { stories: LearnerStory[] })
 
               <div className="hidden lg:block mt-auto pt-6">
                 <p className="font-serif text-2xl text-white leading-snug mb-4">Your story could be next.</p>
-                <Link href="/academy/genai-agentic-cohort"
+                <Link href="/academy#programs"
                   className="block text-center bg-amber-300 text-slate-900 px-6 py-3.5 rounded-full font-bold hover:bg-amber-200 transition-all duration-300 hover:shadow-xl hover:shadow-amber-300/20">
-                  Join the 12-week cohort →
+                  Find your job-ready program →
                 </Link>
                 <Link href="/academy" className="block text-center mt-3 text-sm font-semibold text-white/60 hover:text-white transition-colors">
                   or browse all {COURSE_COUNT} courses
@@ -241,9 +242,9 @@ export default function LearnerStories({ stories }: { stories: LearnerStory[] })
           {/* CTA on small screens */}
           <div className="lg:hidden mt-10 flex flex-col sm:flex-row items-center gap-4">
             <p className="font-serif text-2xl text-white">Your story could be next.</p>
-            <Link href="/academy/genai-agentic-cohort"
+            <Link href="/academy#programs"
               className="sm:ml-auto bg-amber-300 text-slate-900 px-6 py-3.5 rounded-full font-bold hover:bg-amber-200 transition-colors">
-              Join the 12-week cohort →
+              Find your job-ready program →
             </Link>
           </div>
         </div>

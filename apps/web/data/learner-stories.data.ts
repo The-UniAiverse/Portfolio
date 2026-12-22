@@ -42,7 +42,7 @@ export const learnerStories: LearnerStory[] = [
     name: 'Priya S.',
     location: 'Pune',
     before: 'Final-year B.Tech student',
-    courseId: 'genai-agentic-cohort',
+    courseId: 'genai-engineering',
     cohort: 'Cohort 2',
     outcome: { kind: 'hired', role: 'GenAI Engineer', company: 'a fintech startup' },
     quote:
